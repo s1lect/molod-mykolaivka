@@ -249,8 +249,8 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit}
 <section class="band mural" id="mural">
   <div class="wrap">
     <div class="collage" id="collage">
-      <figure class="a"><img src="assets/photos/mural_2.jpg" alt="Голова ради Крістіна Андрухова біля готового муралу" loading="lazy"></figure>
-      <figure class="b"><img src="assets/photos/mural_1.jpg" alt="Координаторка Валерія Мотіна на тлі муралу з соняшниками" loading="lazy"></figure>
+      <figure class="a"><img src="assets/photos/mural_2.jpg" alt="Учасниця Молодіжної ради біля готового муралу «Україна починається з тебе»" loading="lazy"></figure>
+      <figure class="b"><img src="assets/photos/mural_1.jpg" alt="Учасниця Молодіжної ради на тлі муралу з соняшниками" loading="lazy"></figure>
       <figure class="c"><img src="assets/photos/mural_paint.jpg" alt="Учасниця фарбує стіну під час створення муралу" loading="lazy"></figure>
     </div>
     <div>
@@ -715,6 +715,10 @@ dialog::backdrop{background:#0b1030b3;backdrop-filter:blur(8px)}
 .dlg .ctrl button:hover{border-color:var(--sun);background:var(--sun);color:var(--deep)}
 .x{position:absolute;top:14px;right:14px;z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:22px;cursor:pointer;box-shadow:0 6px 20px #0003}
 .dlg .hand{font-size:30px;color:var(--vio)}
+.pquote{font:600 20px/1.35 "Onest"!important;color:var(--ink)!important;border-left:4px solid var(--sun);padding-left:14px}
+.pf-dl{display:grid;gap:10px;margin:0}.pf-row dt{font-size:13px;color:var(--mut)}.pf-row dd{margin:0;font-weight:600}
+.pdid{background:var(--bg);border-radius:20px;padding:16px 18px}.pdid b{font:700 14px "Unbounded"}.pdid ul{margin:10px 0 0;padding-left:20px;display:grid;gap:8px;color:var(--mut);font-size:15px;line-height:1.45}
+.prole summary{cursor:pointer;font-weight:600;font-size:15px;color:var(--acc)}.prole p{margin-top:8px!important;font-size:15px!important}
 dialog.img{background:#0b1030;width:min(720px,96vw);color:#fff}
 .lbx img{width:100%;max-height:78svh;object-fit:contain;background:#000}
 .lbx-bar{display:flex;justify-content:space-between;align-items:center;padding:14px 20px}
@@ -762,7 +766,16 @@ const ROLE={
  'Координаторка':'Від відділу культури, туризму, молоді та спорту селищної ради супроводжує роботу ради: допомагає з комунікацією всередині команди та зі співпрацею з виконавчими органами й партнерами.',
  'SMM':'Розповідає про нашу роботу в Instagram і Telegram: дописи, рілси, анонси та фото з подій.',
  'Член ради':'Має ухвальний голос на засіданнях, вносить пропозиції до порядку денного, організовує події та представляє інтереси молоді Миколаївської громади.'};
-const BIO={motina:'Спеціалістка 1 категорії відділу культури, туризму, молоді та спорту Миколаївської селищної ради. Голова Сумського осередку Ліги студентів АПУ, делегатка від Сумської області в палаті Регіональних молодіжних конгресів.',dotsenko:'Президентка учнівського самоврядування Миколаївського ліцею. Входила до ініціативної групи з підготовки установчих зборів.'};
+// Персональні профілі. Кожне поле необов'язкове: about — опис, study — навчання/робота, focus — напрям у раді,
+// likes — захоплення, did — внесок у роботу ради (з протоколів і постів), quote — власні слова.
+const PROFILE={
+ andrukhova:{did:['Обрана головою Молодіжної ради на установчих зборах 29 жовтня 2026 року.','На першому засіданні 13 листопада запропонувала спільно розробити внутрішні правила команди — про взаємоповагу, недопущення булінгу, дисципліну й відповідальність.','Винесла на розгляд календарний план заходів до кінця 2026 року та участь ради в ініціативі «Донать книгу. Допомагай тваринам».']},
+ hubenko:{did:['Обраний заступником голови на установчих зборах 29 жовтня 2026 року.','Запропонував створити спільну добровільну скарбничку для потреб і заходів Молодіжної ради — команда підтримала ідею одноголосно.']},
+ korsun:{did:['Обрана секретарем ради на установчих зборах 29 жовтня 2026 року.','Веде протоколи засідань — разом із головою підписала Протокол № 1 від 13 листопада.']},
+ motina:{study:'Спеціалістка 1 категорії відділу культури, туризму, молоді та спорту Миколаївської селищної ради.',about:'Голова Сумського осередку Ліги студентів АПУ, делегатка від Сумської області в палаті Регіональних молодіжних конгресів. Входила до ініціативної групи, яка готувала установчі збори ради.',did:['На засіданні 13 листопада запропонувала визначити ритм роботи — відтоді рада збирається щотижня.']},
+ 'okhrimenko-a':{did:['Веде Instagram @molod.mykolaivka і Telegram-канал «Молодіжка | Миколаївська ТГ»: анонси, рілси та фото з усіх подій.']},
+ dotsenko:{study:'Президентка учнівського самоврядування Миколаївського ліцею.',did:['Входила до ініціативної групи з підготовки установчих зборів Молодіжної ради.']}
+};
 const leaders=[['motina','Валерія Мотіна','Координаторка'],['andrukhova','Крістіна Андрухова','Голова'],['hubenko','Владислав Губенко','Заступник'],['korsun','Анна Корсун','Секретар'],['okhrimenko-a','Ангеліна Охріменко','SMM']];
 const members=[['dotsenko','Анастасія Доценко'],['akimenko','Поліна Акіменко'],['putyvlenko','Ліана Путивленко'],['shcherbakova','Поліна Щербакова'],['shevchenko','Інна Шевченко'],['babaievskyi','Ян Бабаєвський'],['kuzmenko','Анастасія Кузьменко'],['khrin','Софія Хрін'],['moroz','Яна Мороз'],['okhrimenko-k','Катерина Охріменко'],['koval','Вероніка Коваль'],['piddubna','Катерина Піддубна'],['lazebnyi','Антон Лазебний'],['ihnatieva','Віра Ігнатьєва'],['vnukova','Діана Внукова'],['pampura','Ярослав Пампура']].map(m=>[m[0],m[1],'Член ради']);
 const people=[...leaders,...members];
@@ -859,8 +872,9 @@ $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b
 
 /* ---------- МОДАЛКА: профілі та лайтбокс ---------- */
 const dlg=$('#dlg'),dIn=$('#dlgIn');let dKind=null,dIdx=0,dList=[];
-function showPerson(i){dKind='p';dIdx=(i+people.length)%people.length;const p=people[dIdx];
-  dIn.innerHTML=`<div class="dlg"><div class="media"><img src="${T}${p[0]}.jpg" alt="${esc(p[1])}"></div><div class="body"><span class="tag${p[2]==='Координаторка'?' g':''}" style="align-self:flex-start">${esc(p[2])}</span><h2>${esc(p[1])}</h2><p>${esc(ROLE[p[2]])}</p>${BIO[p[0]]?`<p>${esc(BIO[p[0]])}</p>`:''}<p>Молодіжна рада при Миколаївській селищній раді, каденція 2026–2028.</p><span class="hand">${dIdx+1} з ${people.length}</span><div class="ctrl"><button data-d="-1" aria-label="Попередній профіль">←</button><button data-d="1" aria-label="Наступний профіль">→</button></div></div></div>`;pop()}
+function showPerson(i){dKind='p';dIdx=(i+people.length)%people.length;const p=people[dIdx],pr=PROFILE[p[0]]||{};
+  const rows=[['Навчання та робота',pr.study],['Напрям у раді',pr.focus],['Захоплення',pr.likes]].filter(r=>r[1]).map(r=>`<div class="pf-row"><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('');
+  dIn.innerHTML=`<div class="dlg"><div class="media"><img src="${T}${p[0]}.jpg" alt="${esc(p[1])}"></div><div class="body"><span class="tag${p[2]==='Координаторка'?' g':''}" style="align-self:flex-start">${esc(p[2])}</span><h2>${esc(p[1])}</h2>${pr.quote?`<p class="pquote">«${esc(pr.quote)}»</p>`:''}${pr.about?`<p>${esc(pr.about)}</p>`:''}${rows?`<dl class="pf-dl">${rows}</dl>`:''}${pr.did&&pr.did.length?`<div class="pdid"><b>Внесок у роботу ради</b><ul>${pr.did.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>`:''}<details class="prole"${Object.keys(pr).length?'':' open'}><summary>Що робить ${p[2]==='Член ради'?'член ради':p[2].toLowerCase()}</summary><p>${esc(ROLE[p[2]])}</p></details><span class="hand">${dIdx+1} з ${people.length}</span><div class="ctrl"><button data-d="-1" aria-label="Попередній профіль">←</button><button data-d="1" aria-label="Наступний профіль">→</button></div></div></div>`;pop()}
 function showImg(list,i){dKind='i';dList=list;dIdx=(i+list.length)%list.length;
   dIn.innerHTML=`<div class="lbx"><img src="${P}${list[dIdx]}.jpg" alt="Фото ${dIdx+1} з ${list.length}"><div class="lbx-bar"><span class="hand">${dIdx+1} / ${list.length}</span>${list.length>1?'<span class="ctrl"><button data-d="-1" aria-label="Попереднє фото">←</button><button data-d="1" aria-label="Наступне фото">→</button></span>':''}</div></div>`;pop()}
 function pop(){dlg.classList.toggle('img',dKind==='i');if(!dlg.open)dlg.showModal();if(G)gsap.fromTo(dIn,{opacity:0,y:24},{opacity:1,y:0,duration:.45,ease:'power3.out'})}
