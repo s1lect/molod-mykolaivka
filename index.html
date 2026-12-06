@@ -159,11 +159,11 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit}
     <div>
       <h2 class="rv">Хто ми</h2>
       <p class="big rv">Ми — <em>консультативно-дорадчий орган</em> при Миколаївській селищній раді: молоді люди, які доносять голос однолітків до влади і перетворюють ідеї на події.</p>
-      <p class="rv">29 жовтня 2026 року відбулося установче засідання нової каденції. Ми обрали голову, заступника і секретаря, познайомилися й одразу взялися до роботи. Співпрацюємо із селищною радою, школами, благодійними фондами та громадськими організаціями. Ми не належимо до жодної партії — тільки до громади.</p>
+      <p class="rv">Раду створили рішенням 68-ї сесії Миколаївської селищної ради 6 серпня 2026 року, а 29 жовтня на установчих зборах сформували склад: до ради входять молоді люди віком від 14 до 35 років, а її пропозиції селищна рада зобов'язана розглянути. Засідання ми проводимо щотижня. Співпрацюємо із селищною радою, школами, благодійними фондами та громадськими організаціями. Ми не належимо до жодної партії — тільки до громади.</p>
     </div>
     <div class="nums">
       <div class="num rv"><b data-count="21">21</b><span>учасник і учасниця в команді, разом із координаторкою</span></div>
-      <div class="num rv"><b data-count="15">15</b><span>подій, акцій і тренінгів лише за осінь 2026</span></div>
+      <div class="num rv"><b data-count="16">16</b><span>подій, акцій і засідань лише за осінь 2026</span></div>
       <div class="num rv"><b data-count="2">2</b><span>роки каденції — з 2026 по 2028</span></div>
     </div>
   </div>
@@ -205,6 +205,30 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit}
     </div>
     <div class="track" id="track"></div>
     <div class="prog"><i id="progBar"></i></div>
+  </div>
+</section>
+
+<style>
+.plan{background:var(--sun);color:var(--deep);position:relative;overflow:hidden}
+.plan .sect-t p{color:#13173399}
+.plan-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
+.pl{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:28px;background:#fff;color:var(--deep);min-height:250px;box-shadow:0 18px 40px #13173318}
+.pl .pd{display:flex;align-items:baseline;gap:8px}
+.pl .pd b{font:900 52px/1 "Unbounded"}.pl .pd span{font:700 15px "Onest"}
+.pl h3{font-size:17px;font-weight:700;line-height:1.2}
+.pl p{margin:0;font-size:14px;line-height:1.45;color:#4d5372}
+.pl .when{margin-top:auto;align-self:flex-start;font:700 13px "Onest";padding:6px 12px;border-radius:999px;background:var(--deep);color:#fff}
+.pl.past{opacity:.55}.pl.past .when{background:#9aa0b8}
+.pl.today .when{background:var(--pink)}
+.plan .src{margin-top:22px;font-size:14px;color:#131733aa}
+.plan.on-page{background:var(--bg);color:var(--ink)}.plan.on-page .src,.plan.on-page .sect-t p{color:var(--mut)}
+.plan.on-page .pl{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}.plan.on-page .pl p{color:var(--mut)}
+</style>
+<section class="band plan" id="dali">
+  <div class="wrap">
+    <div class="sect-t"><h2 class="rv">Що далі</h2><p class="rv">Наш календарний план до кінця 2026 року, затверджений на засіданні ради 13 листопада.</p></div>
+    <div class="plan-list" id="planHome"></div>
+    <p class="src rv">Дати можуть уточнюватися. Свіжі анонси з'являються в нашому Telegram та Instagram.</p>
   </div>
 </section>
 
@@ -337,6 +361,7 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit}
     <div>
       <h2 class="rv">Запропонуй ідею</h2>
       <p class="big rv">Хочеш новий захід, гурток чи вирішити проблему в громаді? Опиши ідею — ми обговоримо її на засіданні.</p>
+      <p class="rv" style="font-weight:600">З 10 грудня збираємо ідеї громади на 2027 рік у «Скриньку бажань» — твоя може стати однією з них.</p>
       <p class="rv" style="color:var(--mut)">Форма складе готове повідомлення: скопіюй його й надішли нам у дірект Instagram. Чернетка зберігається у твоєму браузері.</p>
       <div class="bulb" aria-hidden="true"><i></i><span class="hand">ідея!</span></div>
     </div>
@@ -498,6 +523,8 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit}
   .day.e small{margin-top:auto;font:600 11px/1.15 "Onest";display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .day.t{box-shadow:inset 0 0 0 3px var(--sun)}.day.t::after{content:"сьогодні";position:absolute;right:6px;top:7px;font:700 9px "Onest";color:var(--acc)}
   .day.pad{background:none}
+  .day.p{background:none;border:2px dashed var(--c);color:var(--ink);text-decoration:none;cursor:pointer}.day.p small{margin-top:auto;font:600 11px/1.15 "Onest";color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  @media(max-width:560px){.day.p small{display:none}}
   .cal-side h3{font-size:20px;margin-bottom:14px}
   .cal-list{display:grid;gap:10px;margin-bottom:22px}
   .cal-list a{display:flex;gap:12px;align-items:center;text-decoration:none;padding:12px 14px;border-radius:16px;background:var(--bg);font-weight:600}
@@ -517,11 +544,18 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit}
       <div class="cal-side">
         <h3>Цього місяця</h3><div class="cal-list" id="calList"></div>
         <h3>Найближче</h3>
+        <div class="cal-list" id="calNext2"></div>
         <div class="cal-list"><a href="https://t.me/youth_mykolaivka" target="_blank" rel="noopener"><i style="background:var(--sun)"></i>Нові анонси — першими в Telegram<span>підписатися</span></a><a href="#idea"><i style="background:var(--vio)"></i>Запропонуй подію сам<span>форма</span></a></div>
       </div>
     </div>
   </section>
-  <section class="band">
+  <section class="band plan on-page" id="plan">
+    <div class="wrap">
+      <div class="sect-t"><h2 class="rv">План до кінця 2026</h2><p class="rv">З календарного плану заходів — додатка до Протоколу № 1 від 13 листопада 2026 року.</p></div>
+      <div class="plan-list" id="planPage"></div>
+    </div>
+  </section>
+  <section class="band" style="padding-top:0">
     <div class="wrap months" id="months"></div>
   </section>
   <section class="band tcta">
@@ -626,8 +660,11 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit}
       </div>
     </div>
   </section>
+  <style>.pfacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:clamp(50px,7vw,90px)}.pf{padding:24px;border-radius:26px;background:var(--card);border:1px solid var(--line)}.pf b{display:block;font:900 clamp(30px,3.6vw,44px)/1 "Unbounded";color:var(--acc);margin-bottom:10px}.pf span{color:var(--mut);font-size:15px;line-height:1.4}@media(max-width:900px){.pfacts{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
   <section class="band">
     <div class="wrap">
+      <div class="sect-t"><h2 class="rv">Головне з Положення</h2><p class="rv">Затверджене рішенням 68-ї сесії Миколаївської селищної ради восьмого скликання від 6 серпня 2026 року.</p></div>
+      <div class="pfacts"><div class="pf rv"><b>14–35</b><span>вік членів ради</span></div><div class="pf rv"><b>до 20</b><span>членів, обраних рейтинговим голосуванням</span></div><div class="pf rv"><b>2 роки</b><span>строк повноважень складу</span></div><div class="pf rv"><b>п. 6</b><span>пропозиції ради підлягають обов'язковому розгляду селищною радою</span></div></div>
       <div class="sect-t"><h2 class="rv">Правова основа</h2><p class="rv">На цих документах тримається робота молодіжних рад в Україні.</p></div>
       <div class="laws">
         <a class="law rv" href="https://zakon.rada.gov.ua/laws/show/1414-20" target="_blank" rel="noopener" data-cur="Відкрити"><small>Закон України</small><b>«Про основні засади молодіжної політики»</b><p>Визначає, хто така молодь, і закріплює право молоді на участь у формуванні молодіжної політики.</p><span class="go">zakon.rada.gov.ua</span></a>
@@ -642,19 +679,20 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit}
         <h2 class="rv" style="margin-bottom:28px">Документи ради</h2>
         <div class="docs">
           <a class="doc rv" href="#komanda"><span class="fi">2026</span><span><b>Склад Молодіжної ради 2026–2028</b><span>20 членів і координаторка</span></span><span class="st8 ok">Відкрити</span></a>
-          <div class="doc rv"><span class="fi">PDF</span><span><b>Положення про Молодіжну раду при Миколаївській селищній раді</b><span>Основний документ ради</span></span><span class="st8 wait">Готуємо до публікації</span></div>
-          <div class="doc rv"><span class="fi">PDF</span><span><b>Протокол установчого засідання</b><span>29 жовтня 2026 року</span></span><span class="st8 wait">Готуємо до публікації</span></div>
-          <div class="doc rv"><span class="fi">PDF</span><span><b>План роботи на 2027 рік</b><span>Напрями й заходи</span></span><span class="st8 wait">Готуємо до публікації</span></div>
+          <a class="doc rv" href="assets/docs/rishennia-ta-polozhennia-06-08-2026.pdf" target="_blank" rel="noopener" data-cur="PDF"><span class="fi">PDF</span><span><b>Рішення 68-ї сесії про створення ради та Положення про Молодіжну раду</b><span>06.08.2026 · Положення, форма заяви, склад ініціативної групи · 15 с.</span></span><span class="st8 ok">Відкрити</span></a>
+          <a class="doc rv" href="assets/docs/protokol-1-13-11-2026.pdf" target="_blank" rel="noopener" data-cur="PDF"><span class="fi">PDF</span><span><b>Протокол № 1 засідання Молодіжної ради</b><span>13.11.2026 · з календарним планом заходів до кінця 2026 року · 6 с.</span></span><span class="st8 ok">Відкрити</span></a>
+          <div class="doc rv"><span class="fi">PDF</span><span><b>План роботи на 2027 рік і звіт за 2026</b><span>За Положенням обговорюються в I кварталі кожного року</span></span><span class="st8 wait">I квартал 2027</span></div>
         </div>
       </div>
       <div>
         <h2 class="rv" style="margin-bottom:28px">Часті питання</h2>
         <div class="faq">
-          <details class="rv"><summary>Хто може стати членом ради?</summary><p>Молоді люди віком від 14 до 35 років із Миколаївської громади. Точні умови й порядок відбору прописані в Положенні та в оголошенні про набір, яке ми публікуємо в соцмережах.</p></details>
+          <details class="rv"><summary>Хто може стати членом ради?</summary><p>Громадяни України віком від 14 до 35 років: представники громадських об'єднань і організацій, що працюють з молоддю в громаді, делеговані учнівським чи студентським самоврядуванням, а також жителі Миколаївської громади. Кандидати подають заяву, біографічну довідку й копію паспорта, а склад — до 20 осіб — обирають рейтинговим голосуванням на установчих зборах.</p></details>
           <details class="rv"><summary>Скільки триває каденція?</summary><p>Два роки. Поточна команда працює з 2026 по 2028 рік — її сформували на установчому засіданні 29 жовтня 2026 року.</p></details>
-          <details class="rv"><summary>Чи може рада щось змінити насправді?</summary><p>Рада не ухвалює рішень замість депутатів, але вносить пропозиції, бере участь в обговореннях (як-от фокус-група з відновлення громади), зустрічається із селищним головою і сама організовує події та проєкти.</p></details>
-          <details class="rv"><summary>Мені не 14–35 або я не з громади. Можу допомогти?</summary><p>Так! Приходьте на відкриті події, підтримуйте збори й пропонуйте партнерство. Напишіть нам у Telegram.</p></details>
-          <details class="rv"><summary>Як запропонувати ідею?</summary><p>Напишіть у Telegram-канал або в дірект Instagram. Ми обговорюємо ідеї на засіданнях і повертаємося з відповіддю.</p></details>
+          <details class="rv"><summary>Чи може рада щось змінити насправді?</summary><p>Так. За Положенням пропозиції Молодіжної ради селищна рада зобов'язана розглянути, члени ради можуть брати участь у засіданнях селищної ради та її комісій, а голову ради може бути включено до виконавчого комітету. Крім того, ми самі організовуємо події, долучаємося до обговорень на кшталт фокус-групи з відновлення громади й щороку звітуємо на сесії.</p></details>
+          <details class="rv"><summary>Я не в складі ради. Можу долучитися?</summary><p>Так! Положення прямо передбачає, що молодь громади може допомагати готувати й проводити заходи, свята та волонтерські ініціативи на добровільних засадах. Приходьте на відкриті події або напишіть нам.</p></details>
+          <details class="rv"><summary>Як часто збирається рада?</summary><p>На першому засіданні 13 листопада ми вирішили проводити планові засідання щотижня — у приміщенні селищної ради або онлайн. Засідання відкриті.</p></details>
+          <details class="rv"><summary>Як запропонувати ідею?</summary><p>Скористайтеся формою «Запропонуй ідею» на головній або напишіть у дірект Instagram. А 10 грудня ми запускаємо «Скриньку бажань» — збір ідей громади на 2027 рік.</p></details>
         </div>
       </div>
     </div>
@@ -718,12 +756,13 @@ dialog.img{background:#0b1030;width:min(720px,96vw);color:#fff}
 /* ---------- ДАНІ ---------- */
 const T='assets/team/', P='assets/photos/';
 const ROLE={
- 'Голова':'Очолює Молодіжну раду, веде засідання і представляє інтереси молоді перед селищною радою та партнерами.',
- 'Заступник':'Підтримує голову, координує проєкти та заміщає голову на засіданнях і зустрічах.',
- 'Секретар':'Веде протоколи засідань, документи ради та стежить, щоб жодне рішення не загубилося.',
- 'Координаторка':'Допомагає новій команді налагодити роботу на старті каденції: процеси, зв\'язки й перші проєкти.',
+ 'Голова':'Організовує роботу ради, головує на засіданнях, підписує рішення, представляє Молодіжну раду перед органами влади й медіа та щороку звітує на сесії селищної ради.',
+ 'Заступник':'Представляє Молодіжну раду в органах влади й перед партнерами, забезпечує виконання рішень і головує на засіданнях, коли голова відсутній.',
+ 'Секретар':'Готує засідання і порядок денний, веде протоколи, доводить рішення до виконавців і молоді, зберігає документи та складає річний звіт.',
+ 'Координаторка':'Від відділу культури, туризму, молоді та спорту селищної ради супроводжує роботу ради: допомагає з комунікацією всередині команди та зі співпрацею з виконавчими органами й партнерами.',
  'SMM':'Розповідає про нашу роботу в Instagram і Telegram: дописи, рілси, анонси та фото з подій.',
- 'Член ради':'Пропонує ідеї, організовує події та представляє інтереси молоді Миколаївської громади.'};
+ 'Член ради':'Має ухвальний голос на засіданнях, вносить пропозиції до порядку денного, організовує події та представляє інтереси молоді Миколаївської громади.'};
+const BIO={motina:'Спеціалістка 1 категорії відділу культури, туризму, молоді та спорту Миколаївської селищної ради. Голова Сумського осередку Ліги студентів АПУ, делегатка від Сумської області в палаті Регіональних молодіжних конгресів.',dotsenko:'Президентка учнівського самоврядування Миколаївського ліцею. Входила до ініціативної групи з підготовки установчих зборів.'};
 const leaders=[['motina','Валерія Мотіна','Координаторка'],['andrukhova','Крістіна Андрухова','Голова'],['hubenko','Владислав Губенко','Заступник'],['korsun','Анна Корсун','Секретар'],['okhrimenko-a','Ангеліна Охріменко','SMM']];
 const members=[['dotsenko','Анастасія Доценко'],['akimenko','Поліна Акіменко'],['putyvlenko','Ліана Путивленко'],['shcherbakova','Поліна Щербакова'],['shevchenko','Інна Шевченко'],['babaievskyi','Ян Бабаєвський'],['kuzmenko','Анастасія Кузьменко'],['khrin','Софія Хрін'],['moroz','Яна Мороз'],['okhrimenko-k','Катерина Охріменко'],['koval','Вероніка Коваль'],['piddubna','Катерина Піддубна'],['lazebnyi','Антон Лазебний'],['ihnatieva','Віра Ігнатьєва'],['vnukova','Діана Внукова'],['pampura','Ярослав Пампура']].map(m=>[m[0],m[1],'Член ради']);
 const people=[...leaders,...members];
@@ -745,20 +784,28 @@ const events=[
  ['cleanup','cleanup_1','Вересень','Вересень','Екологія','World Cleanup Day 2026','Долучилися до Всесвітнього дня прибирання.','Приєдналися до Всесвітнього дня прибирання і разом прибрали місце, яким щодня користується молодь. Виявляється, молодь уміє не тільки смітити, а й прибирати.',''],
  ['school','school','Жовтень','Жовтень','Освіта','Інформаційні кампанії у школах','Зустрілися з учнями двох гімназій і ліцею.','Провели серію зустрічей з учнями двох гімназій і ліцею: розповідали, що таке молодіжна рада, чим вона займається і як до неї потрапити. Щиро дякуємо директорам закладів освіти за підтримку, а учням — за відкритість.',''],
  ['kordony',null,'27 жовтня, 15:00','Жовтень','Освіта','Тренінг «Особисті кордони»','Як відчувати свої межі й поважати чужі.','Тренінг про те, як помічати власні межі, говорити «ні» без провини і поважати кордони інших людей. Реєстрація була через дірект нашого Instagram.',''],
- ['session','session_ballot','29 жовтня','Жовтень','Рада','Установче засідання','Сформували склад ради на 2026–2028 роки.','Сформували склад Молодіжної ради на 2026–2028 роки і голосуванням обрали голову, заступника та секретаря. Було місце для знайомства, обговорення напрямів роботи, обміну ідеями і, звісно, кавової перерви.','за!'],
+ ['session','session_ballot','29 жовтня','Жовтень','Рада','Установче засідання','Сформували склад ради на 2026–2028 роки.','Рейтинговим голосуванням сформували склад Молодіжної ради на 2026–2028 роки, а потім обрали голову, заступника та секретаря. Було місце для знайомства, обговорення напрямів роботи, обміну ідеями і, звісно, кавової перерви.','за!'],
  ['mafia','mafia','31 жовтня','Жовтень','Дозвілля','Мафія на Halloween','Вперше в історії Миколаївки — гра «Мафія».','Вперше в історії Миколаївки відбулася гра «Мафія», присвячена Halloween: інтриги, таємниці й несподівані повороти. Особлива подяка Єгору, який приїхав із Сум, щоб провести гру.',''],
  ['halloween','halloween_1','31 жовтня, 18:00','Жовтень','Дозвілля','Halloween Party','Перша Halloween-вечірка в Миколаївці.','Перша Halloween Party в Миколаївці разом із Lilit: креативні образи, моторошний макіяж, фотозона і конкурс на найкращий костюм.','бу!'],
  ['stress','stress_2','3 листопада, 14:30','Листопад','Освіта','Тренінг зі стрес-менеджменту','Що таке стрес і як ним керувати.','Тренінг за підтримки благодійного фонду «Янголи Спасіння». У теоретичній частині розібрали, яким буває стрес і як він працює, а в практичній — вчилися краще розуміти власні емоції та керувати своїм станом.',''],
+ ['meeting1',null,'13 листопада, 14:30','Листопад','Рада','Перше засідання ради','Внутрішні правила, план до кінця року і щотижневі зустрічі.','На першому засіданні в приміщенні селищної ради та онлайн у Zoom ухвалили внутрішні правила команди — взаємоповага, недопущення булінгу, дисципліна й відповідальність, затвердили календарний план заходів до кінця 2026 року, підтримали ініціативу «Донать книгу. Допомагай тваринам», створили добровільну скарбничку на потреби ради та домовилися збиратися щотижня. Усі рішення — одноголосно.',''],
  ['mural','mural_2','Листопад','Листопад','Мистецтво','Мурал «Україна починається з тебе»','Розмалювали зупинку разом із громадою.','Сіра стіна зупинки стала синім небом із соняшниками і пшеничним полем. Проєкт «Малюй з БУР» реалізує ГО «Будуємо Україну Разом» за підтримки Національного фонду на підтримку демократії (NED). Ми це зробили разом — і це найцінніше.','ми це зробили'],
  ['meeting','meet_1','Листопад','Листопад','Рада','Зустріч із селищним головою','Обговорили ідеї та плани із Сергієм Паськом.','Зустрілися із селищним головою Сергієм Михайловичем Паськом: обговорили актуальні питання, поділилися ідеями і поговорили про розвиток молодіжних ініціатив у громаді. Віримо, що відкрита комунікація допомагає змінювати громаду на краще.',''],
- ['books',null,'Листопад','Листопад','Благодійність','Донать книгу — допомагай тваринам','Книжки отримують друге життя, тварини — допомогу.','Разом із «Базаром добра» збирали прочитані книжки, щоб подарувати їм друге життя, а виручені кошти спрямувати притулку для тварин «Домівка».',''],
+ ['books',null,'Листопад','Листопад','Благодійність','Донать книгу — допомагай тваринам','Книжки отримують друге життя, тварини — допомогу.','Ініціативу підтримали одноголосно на першому засіданні ради 13 листопада. Разом із «Базаром добра» збирали прочитані книжки, щоб подарувати їм друге життя, а виручені кошти спрямувати притулку для тварин «Домівка».',''],
  ['dignity',null,'21 листопада','Листопад','Пам\'ять','День Гідності та Свободи','Вшанували мужність українців.','Вшанували мужність і силу духу українців, які боролися і продовжують боротися за свободу, незалежність і гідне майбутнє держави. Пам\'ятаємо тих, хто віддав життя, і дякуємо тим, хто захищає країну сьогодні.',''],
  ['holodomor',null,'28 листопада','Листопад','Пам\'ять','День пам\'яті жертв Голодоморів','Ми — молодь, яка пам\'ятає.','Разом із відділом культури, туризму, молоді та спорту Миколаївської селищної ради поклали квіти до пам\'ятного знака і вшанували пам\'ять мільйонів невинних життів, які забрав Голодомор. Пам\'ятаємо минуле, щоб берегти майбутнє.',''],
  ['cinema',null,'5 грудня, 16:00','Грудень','Благодійність','Благодійний кінопоказ','«Ми, наші улюбленці та війна» — вхід за донат.','До Міжнародного дня волонтера показали документальний фільм Антона Птушкіна «Ми, наші улюбленці та війна» в укритті селищної ради. Вхід — за вільний донат у коробку чи через QR-код: кошти передаємо Сумському товариству захисту тварин, а частину — на корм для місцевих тваринок.','']
 ];
 const evById=Object.fromEntries(events.map(e=>[e[0],e]));
+// [id, дата, категорія, назва, опис] — з календарного плану (додаток до Протоколу № 1)
+const PLAN=[
+ ['warm','2026-12-08','Благодійність','«Свято теплих сердець»','Благодійна зустріч до Дня святого Миколая для дітей, які втратили батька або матір через війну: тепла атмосфера, увага, турбота й подарунки.'],
+ ['hall','2026-12-10','Мистецтво','Прикрашаємо хол селищної ради','Разом створюємо святкове оформлення холу Миколаївської селищної ради.'],
+ ['wishes','2026-12-10','Рада','Скринька бажань','Збираємо побажання та ідеї жителів громади на 2027 рік: офлайн-скринька та онлайн-опитування в нашому Instagram. Найкращі ідеї стануть планами на рік.'],
+ ['carols','2026-12-25','Дозвілля','Колядки','Колядуємо громадою: власний сценарій, колядки, музика, костюми й маршрут.'],
+ ['ny','2026-12-31','Дозвілля','Новорічне привітання','Новорічний рілс від усієї команди для жителів громади.']];
 const GAL={run:['run','run_2','run_3'],stretch:['stretch_2','stretch'],cleanup:['cleanup_1'],school:['school','school_3','school_2'],session:['session_ballot','session_screen'],mafia:['mafia'],halloween:['halloween_1','halloween_2'],stress:['stress_2','stress_1','stress_3'],mural:['mural_2','mural_1','mural_paint','mural_3','mural_4'],meeting:['meet_1','meet_2']};
-const META={run:{place:'Миколаївка',with:'Миколаївська селищна рада'},stretch:{place:'Стадіон'},cleanup:{with:'World Cleanup Day, Let\'s Do It Ukraine'},school:{place:'Дві гімназії та ліцей громади'},kordony:{},session:{},mafia:{place:'Lilit',with:'Ведучий Єгор із Сум'},halloween:{place:'Lilit',with:'Lilit'},stress:{with:'БФ «Янголи Спасіння»'},mural:{place:'Зупинка в Миколаївці',with:'ГО «Будуємо Україну Разом», NED'},meeting:{place:'Миколаївська селищна рада',with:'Селищний голова Сергій Пасько'},books:{with:'«Базар добра», притулок «Домівка»'},dignity:{},holodomor:{place:'Пам\'ятний знак',with:'Відділ культури, туризму, молоді та спорту'},cinema:{place:'Укриття селищної ради',with:'Сумське товариство захисту тварин'}};
+const META={meeting1:{place:'Миколаївська селищна рада та Zoom',with:'Протокол № 1 — у розділі «Документи»'},run:{place:'Миколаївка',with:'Миколаївська селищна рада'},stretch:{place:'Стадіон'},cleanup:{with:'World Cleanup Day, Let\'s Do It Ukraine'},school:{place:'Дві гімназії та ліцей громади'},kordony:{},session:{},mafia:{place:'Lilit',with:'Ведучий Єгор із Сум'},halloween:{place:'Lilit',with:'Lilit'},stress:{with:'БФ «Янголи Спасіння»'},mural:{place:'Зупинка в Миколаївці',with:'ГО «Будуємо Україну Разом», NED'},meeting:{place:'Миколаївська селищна рада',with:'Селищний голова Сергій Пасько'},books:{with:'«Базар добра», притулок «Домівка»'},dignity:{},holodomor:{place:'Пам\'ятний знак',with:'Відділ культури, туризму, молоді та спорту'},cinema:{place:'Укриття селищної ради',with:'Сумське товариство захисту тварин'}};
 
 /* ---------- ДОПОМІЖНЕ ---------- */
 const $=s=>document.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -813,7 +860,7 @@ $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b
 /* ---------- МОДАЛКА: профілі та лайтбокс ---------- */
 const dlg=$('#dlg'),dIn=$('#dlgIn');let dKind=null,dIdx=0,dList=[];
 function showPerson(i){dKind='p';dIdx=(i+people.length)%people.length;const p=people[dIdx];
-  dIn.innerHTML=`<div class="dlg"><div class="media"><img src="${T}${p[0]}.jpg" alt="${esc(p[1])}"></div><div class="body"><span class="tag${p[2]==='Координаторка'?' g':''}" style="align-self:flex-start">${esc(p[2])}</span><h2>${esc(p[1])}</h2><p>${esc(ROLE[p[2]])}</p><p>Молодіжна рада при Миколаївській селищній раді, каденція 2026–2028.</p><span class="hand">${dIdx+1} з ${people.length}</span><div class="ctrl"><button data-d="-1" aria-label="Попередній профіль">←</button><button data-d="1" aria-label="Наступний профіль">→</button></div></div></div>`;pop()}
+  dIn.innerHTML=`<div class="dlg"><div class="media"><img src="${T}${p[0]}.jpg" alt="${esc(p[1])}"></div><div class="body"><span class="tag${p[2]==='Координаторка'?' g':''}" style="align-self:flex-start">${esc(p[2])}</span><h2>${esc(p[1])}</h2><p>${esc(ROLE[p[2]])}</p>${BIO[p[0]]?`<p>${esc(BIO[p[0]])}</p>`:''}<p>Молодіжна рада при Миколаївській селищній раді, каденція 2026–2028.</p><span class="hand">${dIdx+1} з ${people.length}</span><div class="ctrl"><button data-d="-1" aria-label="Попередній профіль">←</button><button data-d="1" aria-label="Наступний профіль">→</button></div></div></div>`;pop()}
 function showImg(list,i){dKind='i';dList=list;dIdx=(i+list.length)%list.length;
   dIn.innerHTML=`<div class="lbx"><img src="${P}${list[dIdx]}.jpg" alt="Фото ${dIdx+1} з ${list.length}"><div class="lbx-bar"><span class="hand">${dIdx+1} / ${list.length}</span>${list.length>1?'<span class="ctrl"><button data-d="-1" aria-label="Попереднє фото">←</button><button data-d="1" aria-label="Наступне фото">→</button></span>':''}</div></div>`;pop()}
 function pop(){dlg.classList.toggle('img',dKind==='i');if(!dlg.open)dlg.showModal();if(G)gsap.fromTo(dIn,{opacity:0,y:24},{opacity:1,y:0,duration:.45,ease:'power3.out'})}
@@ -978,8 +1025,20 @@ function magnets(){if(!matchMedia('(pointer:fine)').matches)return;
     b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();xT((e.clientX-r.left-r.width/2)*.3);yT((e.clientY-r.top-r.height/2)*.4)});
     b.addEventListener('pointerleave',()=>{xT(0);yT(0)})})}
 
+/* ---------- ПЛАН ---------- */
+const MONG0=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
+const today0=new Date();today0.setHours(0,0,0,0);
+const dleft=k=>{const [y,m,d]=k.split('-').map(Number);return Math.round((new Date(y,m-1,d)-today0)/864e5)};
+const whenTxt=n=>n<0?'Відбулося':n===0?'Сьогодні':n===1?'Завтра':`Через ${n} ${n%10===1&&n%100!==11?'день':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'дні':'днів'}`;
+const planCard=p=>{const n=dleft(p[1]),[,m,d]=p[1].split('-').map(Number);return `<article class="pl rv${n<0?' past':n===0?' today':''}"><div class="pd"><b>${d}</b><span>${MONG0[m-1]}</span></div><span class="cat" style="background:${CAT[p[2]][0]};align-self:flex-start">${esc(p[2])}</span><h3>${esc(p[3])}</h3><p>${esc(p[4])}</p><span class="when">${whenTxt(n)}</span></article>`};
+const planSorted=[...PLAN].sort((a,b)=>(dleft(a[1])<0)-(dleft(b[1])<0)||a[1].localeCompare(b[1]));
+$('#planHome').innerHTML=planSorted.map(planCard).join('');
+$('#planPage').innerHTML=PLAN.map(planCard).join('');
+const PLANBYDAY={};PLAN.forEach(p=>(PLANBYDAY[p[1]]=PLANBYDAY[p[1]]||[]).push(p));
+{const up=PLAN.filter(p=>dleft(p[1])>=0).slice(0,3);$('#calNext2').innerHTML=up.map(p=>`<a href="#plan"><i style="background:${CAT[p[2]][0]}"></i>${esc(p[3])}<span>${whenTxt(dleft(p[1])).toLowerCase()}</span></a>`).join('')}
+
 /* ---------- КАЛЕНДАР ---------- */
-const DATED={'2026-09-12':['stretch'],'2026-10-27':['kordony'],'2026-10-29':['session'],'2026-10-31':['mafia','halloween'],'2026-11-03':['stress'],'2026-11-21':['dignity'],'2026-11-28':['holodomor'],'2026-12-05':['cinema']};
+const DATED={'2026-09-12':['stretch'],'2026-10-27':['kordony'],'2026-10-29':['session'],'2026-10-31':['mafia','halloween'],'2026-11-03':['stress'],'2026-11-13':['meeting1'],'2026-11-21':['dignity'],'2026-11-28':['holodomor'],'2026-12-05':['cinema']};
 const MON=['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'];
 const MONG=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
 const MON_EV={7:'Серпень',8:'Вересень',9:'Жовтень',10:'Листопад',11:'Грудень'};
@@ -992,6 +1051,7 @@ function renderCal(){
   for(let i=0;i<lead;i++)h+='<span class="day pad" aria-hidden="true"></span>';
   for(let d=1;d<=n;d++){const k=`2026-${pad(calM+1)}-${pad(d)}`,ids=DATED[k],t=k===todayKey?' t':'';
     if(ids){const e=evById[ids[0]];h+=`<a class="day e${t}" href="#e-${e[0]}" style="background:${CAT[e[4]][0]}" data-cur="Відкрити" aria-label="${d} ${MONG[calM]}: ${esc(ids.map(i=>evById[i][5]).join(', '))}">${d}<small>${esc(ids.map(i=>evById[i][5]).join(' + '))}</small></a>`}
+    else if(PLANBYDAY[k]){const ps=PLANBYDAY[k];h+=`<a class="day p${t}" href="#plan" style="--c:${CAT[ps[0][2]][0]}" data-cur="План" aria-label="${d} ${MONG[calM]}, заплановано: ${esc(ps.map(p=>p[3]).join(', '))}">${d}<small>${esc(ps.map(p=>p[3]).join(' + '))}</small></a>`}
     else h+=`<span class="day${t}">${d}</span>`}
   $('#calDays').innerHTML=h;
   const list=events.filter(e=>e[3]===MON_EV[calM]);
