@@ -27,7 +27,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Onest",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Unbounded",sans-serif;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1,h2,h3{font-family:"Unbounded",sans-serif;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em;overflow-wrap:break-word}
 h2{font-size:clamp(28px,4.2vw,56px);font-weight:800}
 a{color:inherit}img{display:block;max-width:100%}button{font:inherit}
 .wrap{max-width:1240px;margin:0 auto}
@@ -181,6 +181,7 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit}
 .num span{color:var(--mut);line-height:1.35}
 .num:nth-child(2){margin-left:8%}.num:nth-child(3){margin-left:16%}
 @media(max-width:860px){.about .wrap{grid-template-columns:1fr}.num:nth-child(n){margin-left:0}}
+@media(max-width:420px){.num{padding:18px 20px;gap:14px}.num b{font-size:32px;min-width:2ch}.num span{min-width:0}}
 </style>
 <section class="band about" id="about">
   <div class="wrap">
@@ -325,7 +326,7 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit}
 @media(max-width:1180px){.now-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .nw{position:relative;display:flex;flex-direction:column;padding:30px;border-radius:30px;text-decoration:none;min-height:300px;overflow:hidden;transition:transform .35s}
 .nw:hover{transform:translateY(-6px)}
-.nw h3{font-size:clamp(20px,2vw,26px);font-weight:700;margin:auto 0 12px}
+.nw h3{font-size:clamp(19px,1.6vw,24px);font-weight:700;margin:auto 0 12px}
 .nw p{margin:0 0 20px;opacity:.85;line-height:1.45}
 .nw .go{font:600 15px "Unbounded"}
 .nw .ic{width:64px;height:64px}
@@ -447,7 +448,7 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit}
 <!-- ================================================================ -->
 <style>
 .phead{position:relative;background:radial-gradient(120% 100% at 80% 0%,#2a55e6,var(--cob) 50%,var(--cob2));color:#fff;padding:140px max(5vw,18px) 0;overflow:hidden}
-.phead h1{font-size:clamp(44px,8vw,120px);font-weight:900;line-height:.95}
+.phead h1{font-size:clamp(34px,8vw,120px);font-weight:900;line-height:.95}
 .phead .lede{max-width:40em;font-size:clamp(17px,1.5vw,20px);opacity:.88;margin:22px 0 0}
 .facts{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 0}
 .facts span{padding:10px 18px;border-radius:999px;background:#ffffff1c;border:1px solid #ffffff30;font-weight:500}
@@ -511,8 +512,8 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit}
 .chip i{font-style:normal;font:700 12px "Unbounded";opacity:.7}
 .chip[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--deep)}
 .months{display:grid;gap:clamp(40px,6vw,80px)}
-.mon{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(20px,4vw,60px)}
-.mon h2{font-size:clamp(34px,4.6vw,60px);color:var(--acc);position:sticky;top:96px;align-self:start}
+.mon{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(20px,4vw,60px)}
+.mon h2{font-size:clamp(28px,2.8vw,40px);color:var(--acc);position:sticky;top:96px;align-self:start}
 .mon h2 small{display:block;font:500 15px "Onest";color:var(--mut);margin-top:10px;letter-spacing:0}
 .list{display:grid;gap:22px}
 .row-ev{text-decoration:none;display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:26px;align-items:center;padding:16px;border-radius:30px;background:var(--card);border:1px solid var(--line);cursor:pointer;text-align:left;color:inherit;font:inherit;transition:transform .35s,box-shadow .35s}
@@ -526,7 +527,7 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit}
 .row-ev .poster svg{right:-14%;width:110%}
 .row-ev .poster strong{font-size:18px}
 @media(max-width:860px){.mon{grid-template-columns:1fr}.mon h2{position:static}}
-@media(max-width:560px){.row-ev{grid-template-columns:110px minmax(0,1fr);gap:16px;padding:12px}.row-ev .ph{aspect-ratio:3/4}.row-ev p{display:none}.row-ev .poster strong{display:none}}
+@media(max-width:560px){.row-ev{grid-template-columns:110px minmax(0,1fr);gap:16px;padding:12px}.row-ev .ph{aspect-ratio:3/4}.row-ev h3{font-size:17px}.row-ev p{display:none}.row-ev .poster strong{display:none}}
 </style>
 <main class="view" id="v-podii" data-view="podii" hidden>
   <section class="phead">
@@ -556,9 +557,9 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit}
   .cal-side h3{font-size:20px;margin-bottom:14px}
   .cal-list{display:grid;gap:10px;margin-bottom:22px}
   .cal-list a{display:flex;gap:12px;align-items:center;text-decoration:none;padding:12px 14px;border-radius:16px;background:var(--bg);font-weight:600}
-  .cal-list a em{font-style:normal;flex:1 1 auto}
+  .cal-list a em{font-style:normal;flex:1 1 auto;min-width:0}
   .cal-list a i{width:12px;height:12px;border-radius:50%;flex:none}
-  .cal-list a span{color:var(--mut);font-weight:500;font-size:13px;margin-left:auto;text-align:right;flex:0 1 auto;max-width:40%}
+  .cal-list a span{color:var(--mut);font-weight:500;font-size:13px;margin-left:auto;text-align:right;flex:none;white-space:nowrap}
   .cal-empty{color:var(--mut)}
   @media(max-width:900px){.cal{grid-template-columns:1fr}}
   @media(max-width:560px){.day{border-radius:10px;padding:5px;font-size:12px}.day.e small{display:none}.day.e::before{content:"";position:absolute;left:50%;bottom:7px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#fff}.day.t::after{display:none}}
@@ -691,7 +692,7 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit}
       </div>
     </div>
   </section>
-  <style>.pfacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:clamp(50px,7vw,90px)}.pf{padding:24px;border-radius:26px;background:var(--card);border:1px solid var(--line)}.pf b{display:block;font:900 clamp(30px,3.6vw,44px)/1 "Unbounded";color:var(--acc);margin-bottom:10px}.pf span{color:var(--mut);font-size:15px;line-height:1.4}@media(max-width:900px){.pfacts{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+  <style>.pfacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:clamp(50px,7vw,90px)}.pf{padding:24px;border-radius:26px;background:var(--card);border:1px solid var(--line)}.pf b{display:block;font:900 clamp(30px,3.6vw,44px)/1 "Unbounded";color:var(--acc);margin-bottom:10px}.pf span{color:var(--mut);font-size:15px;line-height:1.4}@media(max-width:900px){.pfacts{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.pf{padding:18px}.pf b{font-size:24px}}</style>
   <section class="band">
     <div class="wrap">
       <div class="sect-t"><h2 class="rv">Головне з Положення</h2><p class="rv">Затверджене рішенням 68-ї сесії Миколаївської селищної ради восьмого скликання від 6 серпня 2026 року.</p></div>
@@ -1132,7 +1133,7 @@ const planSorted=[...PLAN].sort((a,b)=>(dleft(a[1])<0)-(dleft(b[1])<0)||a[1].loc
 $('#planHome').innerHTML=planSorted.map(planCard).join('');
 $('#planPage').innerHTML=PLAN.map(planCard).join('');
 const PLANBYDAY={};PLAN.forEach(p=>(PLANBYDAY[p[1]]=PLANBYDAY[p[1]]||[]).push(p));
-{const up=PLAN.filter(p=>dleft(p[1])>=0).slice(0,3);$('#calNext2').innerHTML=up.map(p=>`<a href="#plan"><i style="background:${CAT[p[2]][0]}"></i>${esc(p[3])}<span>${whenTxt(dleft(p[1])).toLowerCase()}</span></a>`).join('')}
+{const up=PLAN.filter(p=>dleft(p[1])>=0).slice(0,3);$('#calNext2').innerHTML=up.map(p=>`<a href="#plan"><i style="background:${CAT[p[2]][0]}"></i><em>${esc(p[3])}</em><span>${whenTxt(dleft(p[1])).toLowerCase()}</span></a>`).join('')}
 
 /* ---------- КАЛЕНДАР ---------- */
 const DATED={'2026-08-27':['run'],'2026-09-12':['stretch'],'2026-09-16':['cleanup'],'2026-10-27':['kordony'],'2026-10-29':['session'],'2026-10-31':['halloween'],'2026-11-03':['stress'],'2026-11-12':['meeting'],'2026-11-13':['meeting1'],'2026-11-21':['dignity'],'2026-11-28':['holodomor'],'2026-12-05':['cinema']};
@@ -1152,7 +1153,7 @@ function renderCal(){
     else h+=`<span class="day${t}">${d}</span>`}
   $('#calDays').innerHTML=h;
   const list=events.filter(e=>e[3]===MON_EV[calM]);
-  $('#calList').innerHTML=list.length?list.map(e=>`<a href="#e-${e[0]}"><i style="background:${CAT[e[4]][0]}"></i>${esc(e[5])}<span>${esc(e[2].split(',')[0])}</span></a>`).join(''):'<p class="cal-empty">Цього місяця подій ще не було.</p>';
+  $('#calList').innerHTML=list.length?list.map(e=>`<a href="#e-${e[0]}"><i style="background:${CAT[e[4]][0]}"></i><em>${esc(e[5])}</em><span>${esc(e[2].split(',')[0])}</span></a>`).join(''):'<p class="cal-empty">Цього місяця подій ще не було.</p>';
   if(G)gsap.from('#calDays .day',{scale:.6,opacity:0,duration:.4,stagger:.008,ease:'back.out(2)'});
 }
 $('#calPrev').onclick=()=>{if(calM>MIN){calM--;renderCal()}};
@@ -1223,14 +1224,13 @@ html{-webkit-tap-highlight-color:transparent}
  .top{padding:10px 16px}.top.solid{padding-block:8px}.brand img{width:40px;height:40px}.brand b{font-size:14px}.brand small{font-size:11px}
 
  .hero{min-height:auto;gap:30px;padding:92px 18px 70px}
- .hero h1{font-size:clamp(34px,9.6vw,52px)}
+ .hero h1{font-size:clamp(30px,8.6vw,52px)}
  .hero p{margin:18px 0 24px;font-size:16.5px}
  .cta .btn{flex:1 1 auto;justify-content:center}
  .orbit{width:min(420px,94vw)}
 
  .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(5vw,18px));padding:0 max(5vw,18px) 44px;scroll-snap-type:x proximity;scrollbar-width:none}
  .chips::-webkit-scrollbar{display:none}.chip{flex:none;scroll-snap-align:start}
- .cal-list a span{white-space:nowrap;max-width:none}
 
  .gal-h{flex-direction:column;align-items:flex-start;gap:4px}.gal-h .hand{font-size:22px!important}
  .gal{columns:2;column-gap:10px}.gal button{margin-bottom:10px;border-radius:16px}
