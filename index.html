@@ -973,10 +973,14 @@ const SUN=[
  ['1','голос у кожного, і кожен важить однаково']];
 const say=$('#say'),sunDots=$('#sunDots');sunDots.innerHTML=SUN.map(()=>'<i></i>').join('');
 let sunI=0,sunT=null,sunHold=false;
-function sunShow(html,dot){const old=say.firstElementChild,nw=document.createElement('div');nw.innerHTML=html;say.appendChild(nw);
+function sunShow(html,dot){
+  /* лишаємо на екрані лише поточний напис: усе, що ще зникає, прибираємо одразу */
+  const kids=[...say.children],old=kids.pop();
+  kids.forEach(c=>{if(G)gsap.killTweensOf([c,...c.querySelectorAll('*')]);c.remove()});
+  const nw=document.createElement('div');nw.innerHTML=html;say.appendChild(nw);
   $$('i',sunDots).forEach((d,k)=>d.classList.toggle('on',k===dot));
   if(!G){old&&old.remove();return}
-  gsap.killTweensOf(say.children);
+  if(old){gsap.killTweensOf([old,...old.querySelectorAll('*')]);gsap.set(old.querySelectorAll('*'),{clearProps:'all'})}
   if(old)gsap.to(old,{yPercent:-60,opacity:0,filter:'blur(6px)',duration:.45,ease:'power2.in',onComplete:()=>old.remove()});
   const ch=nw.querySelectorAll('b i');
   gsap.from(ch.length?ch:nw.querySelector('b'),{yPercent:110,opacity:0,rotate:8,duration:.8,stagger:.05,ease:'back.out(1.8)',delay:.25});
@@ -986,9 +990,11 @@ function sunFact(){const [n,t]=SUN[sunI];sunShow(`<b>${digits(n)}</b><span>${esc
 function sunNext(){if(sunHold||$('#v-home').hidden)return;sunI=(sunI+1)%SUN.length;sunFact()}
 function sunStart(){clearInterval(sunT);sunT=setInterval(sunNext,3800)}
 $$('i',sunDots)[0].classList.add('on');sunStart();
-function sunPerson(i){const p=people[i];sunHold=true;faces.forEach((f,k)=>f.classList.toggle('lit',k===i));
+let sunWho=-1,sunWait=null;
+function sunPerson(i){clearTimeout(sunWait);if(i===sunWho)return;sunWait=setTimeout(()=>sunPersonNow(i),140)}
+function sunPersonNow(i){sunWho=i;const p=people[i];sunHold=true;faces.forEach((f,k)=>f.classList.toggle('lit',k===i));
   sunShow(`<span class="pic"><img src="${T}${p[0]}.jpg" alt=""></span><b class="nm">${esc(p[1].split(' ')[0])}</b><span>${esc(p[2]||'Член ради')}</span>`,-1)}
-function sunRelease(){if(!sunHold)return;sunHold=false;faces.forEach(f=>f.classList.remove('lit'));sunFact();sunStart()}
+function sunRelease(){clearTimeout(sunWait);if(!sunHold)return;sunHold=false;sunWho=-1;faces.forEach(f=>f.classList.remove('lit'));sunFact();sunStart()}
 faces.forEach((f,i)=>{f.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')sunPerson(i)});f.addEventListener('focus',()=>sunPerson(i));f.addEventListener('blur',sunRelease)});
 orbit.addEventListener('pointerleave',sunRelease);
 
