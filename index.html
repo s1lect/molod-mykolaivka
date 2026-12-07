@@ -2,7 +2,8 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#122c8f">
 <title>Молодіжна рада Миколаївки</title>
 <meta name="description" content="Молодіжна рада при Миколаївській селищній раді Сумського району. Твій голос у Миколаївській громаді.">
 <link rel="icon" href="assets/logo.jpg">
@@ -100,6 +101,14 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit}
   <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
 </header>
 
+<nav class="tabs" id="tabs" aria-label="Швидка навігація">
+  <a href="#home" data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7v8.5a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></svg><span>Головна</span></a>
+  <a href="#komanda" data-v="komanda"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.2" cy="9" r="2.5"/><path d="M16 14.3a4.8 4.8 0 0 1 5 4.7"/></svg><span>Команда</span></a>
+  <a href="#podii" data-v="podii"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Події</span></a>
+  <a href="#dokumenty" data-v="dokumenty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>Документи</span></a>
+  <a href="https://t.me/youth_mykolaivka" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 4-18 7.2 6.3 2.1L11.5 20l3.2-4.3 4.8 3.6z"/><path d="m9.3 13.3 8.5-6.4"/></svg><span>Telegram</span></a>
+</nav>
+
 <!-- ================================================================ -->
 <!-- ======================= СТОРІНКА: ГОЛОВНА ======================= -->
 <!-- ================================================================ -->
@@ -113,8 +122,22 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit}
 .cta{display:flex;flex-wrap:wrap;gap:14px}
 .hero .note{position:absolute;left:max(5vw,18px);bottom:26px;font-size:24px;color:var(--sun);transform:rotate(-3deg);z-index:2}
 .orbit{position:relative;width:min(560px,86vw);aspect-ratio:1;margin-inline:auto}
-.disc{position:absolute;inset:22%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,var(--sun) 45%,var(--sun2));box-shadow:0 0 0 18px #ffc92822,0 0 0 42px #ffc92812,0 0 120px #ffc928aa;display:grid;place-items:center;text-align:center;color:var(--deep)}
-.disc b{display:block;font:900 clamp(56px,9vw,112px)/.9 "Unbounded"}.disc span{font:600 clamp(12px,1.2vw,15px)/1.3 "Onest";display:block;max-width:12em;margin-inline:auto}
+.core{position:absolute;inset:22%}
+.disc{position:absolute;inset:0;overflow:hidden;isolation:isolate;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,var(--sun) 45%,var(--sun2));box-shadow:0 0 0 14px #fff3b026,0 0 0 34px #fff3b012,0 0 120px #ffc928aa;display:grid;place-items:center;text-align:center;color:var(--deep)}
+.burst{position:absolute;inset:-30%;z-index:-1;background:repeating-conic-gradient(from 0deg,#fff7 0deg 5deg,#fff0 5deg 15deg);-webkit-mask:radial-gradient(circle,#000 18%,#0000 62%);mask:radial-gradient(circle,#000 18%,#0000 62%);animation:spin 90s linear infinite}
+.ring{position:absolute;inset:5%;width:90%;height:90%;animation:spin 40s linear infinite reverse;overflow:visible}
+.ring text{font:600 10.5px "Onest";fill:#131733a8}
+.say{position:relative;display:grid;place-items:center;width:72%;height:46%}
+.say>div{grid-area:1/1;text-align:center}
+.say b{display:flex;justify-content:center;font:900 clamp(52px,8.4vw,104px)/.92 "Unbounded";letter-spacing:-.03em}
+.say b i{display:inline-block;font-style:normal}
+.say b.nm{font-size:clamp(22px,3.1vw,38px);letter-spacing:-.01em;line-height:1.05;flex-wrap:wrap}
+.say span{display:block;margin:6px auto 0;max-width:13em;font:600 clamp(12px,1.25vw,15px)/1.3 "Onest";text-wrap:balance}
+.say .pic{width:clamp(46px,5.4vw,66px);aspect-ratio:1;margin:0 auto 8px;border-radius:50%;overflow:hidden;border:3px solid var(--deep)}
+.say .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;transform:scale(1.35) translateY(8%)}
+.dots{position:absolute;bottom:17%;left:50%;display:flex;gap:6px;transform:translateX(-50%)}
+.dots i{width:6px;height:6px;border-radius:3px;background:#13173340;transition:width .4s,background .4s}.dots i.on{width:18px;background:var(--deep)}
+.face.lit{outline:3px solid var(--sun);outline-offset:3px}
 .rays{position:absolute;inset:8%;border-radius:50%;border:2px dashed #ffffff33;animation:spin 60s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .face{position:absolute;left:50%;top:50%;width:clamp(44px,8.6vw,74px);aspect-ratio:1;margin:calc(clamp(44px,8.6vw,74px)/-2);border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 8px 20px #0005;background:#dfe2ef;cursor:pointer;padding:0}
@@ -129,7 +152,12 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit}
   </div>
   <div class="orbit" id="orbit" aria-label="Команда Молодіжної ради навколо сонця">
     <div class="rays"></div>
-    <div class="disc"><div><b>21</b><span>молода людина — одна команда</span></div></div>
+    <div class="core" id="core"><div class="disc">
+      <i class="burst" aria-hidden="true"></i>
+      <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="sunPath" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0"/></defs><text><textPath href="#sunPath" textLength="520" lengthAdjust="spacing">Молодіжна рада Миколаївки ✺ каденція 2026–2028 ✺ твій голос у громаді ✺</textPath></text></svg>
+      <div class="say" id="say" aria-live="polite"><div><b>21</b><span>молода людина — одна команда</span></div></div>
+      <div class="dots" id="sunDots" aria-hidden="true"></div>
+    </div></div>
   </div>
   <div class="note hand">каденція 2026–2028</div>
 </section>
@@ -163,7 +191,7 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit}
     </div>
     <div class="nums">
       <div class="num rv"><b data-count="21">21</b><span>учасник і учасниця в команді, разом із координаторкою</span></div>
-      <div class="num rv"><b data-count="16">16</b><span>подій, акцій і засідань лише за осінь 2026</span></div>
+      <div class="num rv"><b data-count="17">17</b><span>подій, акцій і засідань із серпня 2026</span></div>
       <div class="num rv"><b data-count="2">2</b><span>роки каденції — з 2026 по 2028</span></div>
     </div>
   </div>
@@ -249,9 +277,9 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit}
 <section class="band mural" id="mural">
   <div class="wrap">
     <div class="collage" id="collage">
-      <figure class="a"><img src="assets/photos/mural_2.jpg" alt="Учасниця Молодіжної ради біля готового муралу «Україна починається з тебе»" loading="lazy"></figure>
-      <figure class="b"><img src="assets/photos/mural_1.jpg" alt="Учасниця Молодіжної ради на тлі муралу з соняшниками" loading="lazy"></figure>
-      <figure class="c"><img src="assets/photos/mural_paint.jpg" alt="Учасниця фарбує стіну під час створення муралу" loading="lazy"></figure>
+      <figure class="a"><img src="assets/photos/sm/mural_1.jpg" alt="Команда Молодіжної ради біля готового муралу «Україна починається з тебе»" loading="lazy"></figure>
+      <figure class="b"><img src="assets/photos/sm/mural_7.jpg" alt="Соняшники на муралі" loading="lazy"></figure>
+      <figure class="c"><img src="assets/photos/sm/mural_3.jpg" alt="Учасниця розписує пшеничне поле на муралі" loading="lazy"></figure>
     </div>
     <div>
       <h2 class="rv">Наш мурал</h2>
@@ -528,6 +556,7 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit}
   .cal-side h3{font-size:20px;margin-bottom:14px}
   .cal-list{display:grid;gap:10px;margin-bottom:22px}
   .cal-list a{display:flex;gap:12px;align-items:center;text-decoration:none;padding:12px 14px;border-radius:16px;background:var(--bg);font-weight:600}
+  .cal-list a em{font-style:normal;flex:1 1 auto}
   .cal-list a i{width:12px;height:12px;border-radius:50%;flex:none}
   .cal-list a span{color:var(--mut);font-weight:500;font-size:13px;margin-left:auto;text-align:right;flex:0 1 auto;max-width:40%}
   .cal-empty{color:var(--mut)}
@@ -545,7 +574,7 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit}
         <h3>Цього місяця</h3><div class="cal-list" id="calList"></div>
         <h3>Найближче</h3>
         <div class="cal-list" id="calNext2"></div>
-        <div class="cal-list"><a href="https://t.me/youth_mykolaivka" target="_blank" rel="noopener"><i style="background:var(--sun)"></i>Нові анонси — першими в Telegram<span>підписатися</span></a><a href="#idea"><i style="background:var(--vio)"></i>Запропонуй подію сам<span>форма</span></a></div>
+        <div class="cal-list"><a href="https://t.me/youth_mykolaivka" target="_blank" rel="noopener"><i style="background:var(--sun)"></i><em>Нові анонси — першими в Telegram</em><span>підписатися</span></a><a href="#idea"><i style="background:var(--vio)"></i><em>Запропонуй подію сам</em><span>форма</span></a></div>
       </div>
     </div>
   </section>
@@ -588,6 +617,8 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit}
 .ebody .txt{font:500 clamp(20px,2vw,26px)/1.5 "Onest";margin:0;text-wrap:pretty}
 .facts-box{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px;display:grid;gap:16px;position:sticky;top:100px}
 .facts-box div{display:grid;gap:2px}.facts-box dt{font-size:14px;color:var(--mut)}.facts-box dd{margin:0;font-weight:700}
+.gal-src{margin:6px 0 0;color:var(--mut);font-size:14px}
+.lbx-cap{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;color:#fff;font-size:15px;line-height:1.35}.lbx-cap a{color:var(--sun);font-size:14px}
 .gal-h{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:clamp(50px,7vw,90px) 0 26px}
 .gal{columns:3 240px;column-gap:18px}
 .gal button{display:block;width:100%;margin:0 0 18px;padding:0;border:0;border-radius:22px;overflow:hidden;cursor:zoom-in;break-inside:avoid;background:var(--line)}
@@ -721,7 +752,7 @@ dialog::backdrop{background:#0b1030b3;backdrop-filter:blur(8px)}
 .prole summary{cursor:pointer;font-weight:600;font-size:15px;color:var(--acc)}.prole p{margin-top:8px!important;font-size:15px!important}
 dialog.img{background:#0b1030;width:min(720px,96vw);color:#fff}
 .lbx img{width:100%;max-height:78svh;object-fit:contain;background:#000}
-.lbx-bar{display:flex;justify-content:space-between;align-items:center;padding:14px 20px}
+.lbx-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 20px}
 .lbx .ctrl{display:flex;gap:10px}.lbx .ctrl button{width:50px;height:50px;border-radius:50%;border:2px solid #ffffff40;background:none;color:#fff;font-size:20px;cursor:pointer}
 .lbx .hand{font-size:28px;color:var(--sun)}
 @media(max-width:700px){.dlg{grid-template-columns:1fr}.dlg .media{min-height:0;aspect-ratio:4/4}}
@@ -758,7 +789,7 @@ dialog.img{background:#0b1030;width:min(720px,96vw);color:#fff}
 <script>
 {
 /* ---------- ДАНІ ---------- */
-const T='assets/team/', P='assets/photos/';
+const T='assets/team/', P='assets/photos/', PS='assets/photos/sm/';
 const ROLE={
  'Голова':'Організовує роботу ради, головує на засіданнях, підписує рішення, представляє Молодіжну раду перед органами влади й медіа та щороку звітує на сесії селищної ради.',
  'Заступник':'Представляє Молодіжну раду в органах влади й перед партнерами, забезпечує виконання рішень і головує на засіданнях, коли голова відсутній.',
@@ -807,22 +838,23 @@ const CAT={
 
 // [id, фото, дата, місяць, категорія, назва, короткий опис, повний текст, рукописна позначка]
 const events=[
- ['run','run','Кінець серпня','Серпень','Пам\'ять','Шаную Воїнів, біжу за Героїв України','Забіг пам\'яті з прапорами разом із селищною радою та всією громадою.','Почали о 9:00 з хвилини мовчання, а потім разом із прапорами України пробігли маршрутом селища. Разом із молоддю бігли працівники селищної ради, представники державних органів і небайдужі жителі громади.','разом!'],
- ['stretch','stretch','12 вересня, 18:00','Вересень','Спорт','Стретчинг на заході сонця','Вечір для себе: потягнутися, видихнути й просто класно провести час разом.','Суботній вечір на стадіоні: килимки, музика і захід сонця. Розтяжка, розмови й відчуття, що просто добре бути разом. Відтоді стретчинг став регулярним — анонси наступних занять шукайте в нашому Telegram.',''],
- ['cleanup','cleanup_1','Вересень','Вересень','Екологія','World Cleanup Day 2026','Долучилися до Всесвітнього дня прибирання.','Приєдналися до Всесвітнього дня прибирання і разом прибрали місце, яким щодня користується молодь. Виявляється, молодь уміє не тільки смітити, а й прибирати.',''],
- ['school','school','Жовтень','Жовтень','Освіта','Інформаційні кампанії у школах','Зустрілися з учнями двох гімназій і ліцею.','Провели серію зустрічей з учнями двох гімназій і ліцею: розповідали, що таке молодіжна рада, чим вона займається і як до неї потрапити. Щиро дякуємо директорам закладів освіти за підтримку, а учням — за відкритість.',''],
+ ['run','run_1','27 серпня, 9:00','Серпень','Пам\'ять','Шаную Воїнів, біжу за Героїв України','Забіг пам\'яті з прапорами разом із селищною радою та всією громадою.','27 серпня Миколаївська громада долучилася до всеукраїнського забігу «Шаную воїнів, біжу за Героїв України». Старт о 9:00 розпочали хвилиною мовчання на честь полеглих захисників і захисниць. Молодь, працівники селищної ради, представники державних органів і жителі громади з державними прапорами пробігли маршрутом до Алеї Пам\'яті. Кожен метр цієї дистанції — про вдячність і шану Героям, які віддали життя за свободу України.','разом!'],
+ ['stretch','stretch_1','12 вересня, 18:00','Вересень','Спорт','Стретчинг на заході сонця','Вечір для себе: потягнутися, видихнути й просто класно провести час разом.','Суботнього вечора дівчата зібралися на стадіоні «Вікторія», щоб разом зустріти захід сонця на килимках. Перше заняття зі стретчингу провела тренерка Владислава: м\'яке розтягування, дихальні вправи і багато усмішок. Вечір вийшов легким і теплим — і, як пообіцяли організатори, це був перший, але точно не останній стретчинг.',''],
+ ['cleanup','cleanup_1','16 вересня','Вересень','Екологія','World Cleanup Day 2026','Долучилися до Всесвітнього дня прибирання.','Молодіжна рада долучилася до Всесвітнього дня прибирання World Cleanup Day 2026. Учасники разом прибрали місцевість, якою щодня користуються жителі громади, і заповнили сміттям чимало мішків. Координаторкою акції від Миколаївської селищної ради була Валерія. Головна думка дня: чистота починається не з прибирання, а з відповідальності кожного.',''],
+ ['stretch2','stretch2_1','Початок жовтня','Жовтень','Спорт','Стретчинг у залі','Після стадіону стретчинг переїхав у зал.','Після першої зустрічі на стадіоні стретчинг продовжився вже в залі. Дівчата знову зібралися, щоб розтягнутися, відпочити від щоденного поспіху й поспілкуватися в теплій компанії. Організатори подякували учасницям за усмішки, розмови й особливу атмосферу, яку вони створюють разом.'],
+ ['school','school_1','Жовтень','Жовтень','Освіта','Інформаційні кампанії у школах','Розповіли учням гімназій і ліцеїв громади, що таке молодіжна рада.','Молодіжна рада провела серію інформаційних зустрічей з учнями гімназій і ліцеїв громади. Члени ради розповіли, що таке Молодіжна рада і чим вона займається, показали вже проведені заходи — забіг, стретчинг, еко-акцію — та запросили школярів долучатися. Розмови вийшли щирими й активними. Дякуємо директорам закладів освіти за підтримку, а учням — за відкритість до нового.',''],
  ['kordony',null,'27 жовтня, 15:00','Жовтень','Освіта','Тренінг «Особисті кордони»','Як відчувати свої межі й поважати чужі.','Тренінг про те, як помічати власні межі, говорити «ні» без провини і поважати кордони інших людей. Реєстрація була через дірект нашого Instagram.',''],
- ['session','session_ballot','29 жовтня','Жовтень','Рада','Установче засідання','Сформували склад ради на 2026–2028 роки.','Рейтинговим голосуванням сформували склад Молодіжної ради на 2026–2028 роки, а потім обрали голову, заступника та секретаря. Було місце для знайомства, обговорення напрямів роботи, обміну ідеями і, звісно, кавової перерви.','за!'],
- ['mafia','mafia','31 жовтня','Жовтень','Дозвілля','Мафія на Halloween','Вперше в історії Миколаївки — гра «Мафія».','Вперше в історії Миколаївки відбулася гра «Мафія», присвячена Halloween: інтриги, таємниці й несподівані повороти. Особлива подяка Єгору, який приїхав із Сум, щоб провести гру.',''],
- ['halloween','halloween_1','31 жовтня, 18:00','Жовтень','Дозвілля','Halloween Party','Перша Halloween-вечірка в Миколаївці.','Перша Halloween Party в Миколаївці разом із Lilit: креативні образи, моторошний макіяж, фотозона і конкурс на найкращий костюм.','бу!'],
- ['stress','stress_2','3 листопада, 14:30','Листопад','Освіта','Тренінг зі стрес-менеджменту','Що таке стрес і як ним керувати.','Тренінг за підтримки благодійного фонду «Янголи Спасіння». У теоретичній частині розібрали, яким буває стрес і як він працює, а в практичній — вчилися краще розуміти власні емоції та керувати своїм станом.',''],
+ ['session','session_1','29 жовтня','Жовтень','Рада','Установче засідання','Сформували склад ради на 2026–2028 роки.','29 жовтня відбулося перше установче засідання Молодіжної ради при Миколаївській селищній раді на 2026–2028 роки. Рейтинговим голосуванням сформували склад ради, а потім обрали керівництво — голову, заступника та секретаря. Учасники познайомилися, обговорили напрями роботи та поділилися ідеями для розвитку громади. Одна команда. Спільна мета.','за!'],
+ ['mafia','mafia_1','Кінець жовтня','Жовтень','Дозвілля','Мафія на Halloween','Уперше в Миколаївці — «Мафія» в стилі Halloween.','Уперше в Миколаївці зіграли в «Мафію», присвячену Halloween. На учасників чекали інтриги, таємниці та несподівані повороти. Гру провів ведучий Єгор, який спеціально приїхав із Сум. Це лише початок співпраці — попереду ще багато спільних ідей і заходів.',''],
+ ['halloween','halloween_1','31 жовтня, 18:00','Жовтень','Дозвілля','Halloween Party','Перша Halloween-вечірка в Миколаївці.','Уперше в історії Миколаївки — Halloween Party! Разом із закладом «Ліліт» Молодіжна рада влаштувала вечір із креативними костюмами, моторошним гримом, музикою, танцями та новими знайомствами. Дякуємо кожному, хто долучився і створив цю атмосферу, а «Ліліт» — за співпрацю та допомогу в організації.','бу!'],
+ ['stress','stress_1','3 листопада, 14:30','Листопад','Освіта','Тренінг зі стрес-менеджменту','Що таке стрес і як ним керувати.','Відбувся тренінг «Стрес-менеджмент: що таке стрес, який він буває та як ним керувати?» за підтримки благодійного фонду «Янголи Спасіння». У теоретичній частині учасники дізналися про види стресу та механізми тривоги, опанували дихальні практики й інструменти самодопомоги. Друга частина була присвячена арттерапії: малювання допомогло відволіктися, прислухатися до себе та поділитися відчуттями.',''],
  ['meeting1',null,'13 листопада, 14:30','Листопад','Рада','Перше засідання ради','Внутрішні правила, план до кінця року і щотижневі зустрічі.','На першому засіданні в приміщенні селищної ради та онлайн у Zoom ухвалили внутрішні правила команди — взаємоповага, недопущення булінгу, дисципліна й відповідальність, затвердили календарний план заходів до кінця 2026 року, підтримали ініціативу «Донать книгу. Допомагай тваринам», створили добровільну скарбничку на потреби ради та домовилися збиратися щотижня. Усі рішення — одноголосно.',''],
- ['mural','mural_2','Листопад','Листопад','Мистецтво','Мурал «Україна починається з тебе»','Розмалювали зупинку разом із громадою.','Сіра стіна зупинки стала синім небом із соняшниками і пшеничним полем. Проєкт «Малюй з БУР» реалізує ГО «Будуємо Україну Разом» за підтримки Національного фонду на підтримку демократії (NED). Ми це зробили разом — і це найцінніше.','ми це зробили'],
- ['meeting','meet_1','Листопад','Листопад','Рада','Зустріч із селищним головою','Обговорили ідеї та плани із Сергієм Паськом.','Зустрілися із селищним головою Сергієм Михайловичем Паськом: обговорили актуальні питання, поділилися ідеями і поговорили про розвиток молодіжних ініціатив у громаді. Віримо, що відкрита комунікація допомагає змінювати громаду на краще.',''],
+ ['mural','mural_1','Листопад','Листопад','Мистецтво','Мурал «Україна починається з тебе»','Розмалювали зупинку разом із громадою.','У межах проєкту «Малюй з БУР» молодь громади розписала автобусну зупинку муралом «Україна починається з тебе»: пшеничне поле, соняшники та силует захисника. Кожен етап створювався спільною працею команди — це було більше, ніж малювання, а про єдність і бажання залишити щось важливе у своїй громаді. Проєкт реалізує ГО «Будуємо Україну Разом» за підтримки Національного фонду на підтримку демократії (NED).','ми це зробили'],
+ ['meeting','meeting_1','12 листопада','Листопад','Рада','Зустріч із селищним головою','Обговорили ідеї та плани із Сергієм Паськом.','Члени Молодіжної ради зустрілися із селищним головою Сергієм Михайловичем Паськом. Обговорили актуальні питання, поділилися ідеями та планами, поговорили про можливості розвитку молодіжних ініціатив у громаді. Відкрита комунікація та співпраця — основа позитивних змін. Дякуємо Сергію Михайловичу за зустріч і приділений час.',''],
  ['books',null,'Листопад','Листопад','Благодійність','Донать книгу — допомагай тваринам','Книжки отримують друге життя, тварини — допомогу.','Ініціативу підтримали одноголосно на першому засіданні ради 13 листопада. Разом із «Базаром добра» збирали прочитані книжки, щоб подарувати їм друге життя, а виручені кошти спрямувати притулку для тварин «Домівка».',''],
  ['dignity',null,'21 листопада','Листопад','Пам\'ять','День Гідності та Свободи','Вшанували мужність українців.','Вшанували мужність і силу духу українців, які боролися і продовжують боротися за свободу, незалежність і гідне майбутнє держави. Пам\'ятаємо тих, хто віддав життя, і дякуємо тим, хто захищає країну сьогодні.',''],
- ['holodomor',null,'28 листопада','Листопад','Пам\'ять','День пам\'яті жертв Голодоморів','Ми — молодь, яка пам\'ятає.','Разом із відділом культури, туризму, молоді та спорту Миколаївської селищної ради поклали квіти до пам\'ятного знака і вшанували пам\'ять мільйонів невинних життів, які забрав Голодомор. Пам\'ятаємо минуле, щоб берегти майбутнє.',''],
- ['cinema',null,'5 грудня, 16:00','Грудень','Благодійність','Благодійний кінопоказ','«Ми, наші улюбленці та війна» — вхід за донат.','До Міжнародного дня волонтера показали документальний фільм Антона Птушкіна «Ми, наші улюбленці та війна» в укритті селищної ради. Вхід — за вільний донат у коробку чи через QR-код: кошти передаємо Сумському товариству захисту тварин, а частину — на корм для місцевих тваринок.','']
+ ['holodomor','holodomor_1','28 листопада','Листопад','Пам\'ять','День пам\'яті жертв Голодоморів','Ми — молодь, яка пам\'ятає.','У День пам\'яті жертв голодоморів молодь громади вшанувала мільйони невинних життів, які забрав Голодомор. Біля пам\'ятного хреста учасники поклали квіти й колоски пшениці та запалили лампадку. Наша пам\'ять — це наша сила, і наш обов\'язок — передати її наступним поколінням. Пам\'ятаємо. Єднаємося. Не забуваємо.',''],
+ ['cinema','cinema_1','5 грудня, 16:00','Грудень','Благодійність','Благодійний кінопоказ','«Ми, наші улюбленці та війна» — вхід за донат.','До Міжнародного дня волонтера в укритті селищної ради показали документальний фільм Антона Птушкіна «Ми, наші улюбленці та війна». Вхід — за вільний донат, а всі кошти передають Сумському товариству захисту тварин. Завдяки небайдужим гостям вдалося зібрати 2 540 грн на допомогу безпритульним тваринам. Збір триває: посилання на банку — у шапці профілю Молодіжної ради в Instagram.','']
 ];
 const evById=Object.fromEntries(events.map(e=>[e[0],e]));
 // [id, дата, категорія, назва, опис] — з календарного плану (додаток до Протоколу № 1)
@@ -832,8 +864,10 @@ const PLAN=[
  ['wishes','2026-12-10','Рада','Скринька бажань','Збираємо побажання та ідеї жителів громади на 2027 рік: офлайн-скринька та онлайн-опитування в нашому Instagram. Найкращі ідеї стануть планами на рік.'],
  ['carols','2026-12-25','Дозвілля','Колядки','Колядуємо громадою: власний сценарій, колядки, музика, костюми й маршрут.'],
  ['ny','2026-12-31','Дозвілля','Новорічне привітання','Новорічний рілс від усієї команди для жителів громади.']];
-const GAL={run:['run','run_2','run_3'],stretch:['stretch_2','stretch'],cleanup:['cleanup_1'],school:['school','school_3','school_2'],session:['session_ballot','session_screen'],mafia:['mafia'],halloween:['halloween_1','halloween_2'],stress:['stress_2','stress_1','stress_3'],mural:['mural_2','mural_1','mural_paint','mural_3','mural_4'],meeting:['meet_1','meet_2']};
-const META={meeting1:{place:'Миколаївська селищна рада та Zoom',with:'Протокол № 1 — у розділі «Документи»'},run:{place:'Миколаївка',with:'Миколаївська селищна рада'},stretch:{place:'Стадіон'},cleanup:{with:'World Cleanup Day, Let\'s Do It Ukraine'},school:{place:'Дві гімназії та ліцей громади'},kordony:{},session:{},mafia:{place:'Lilit',with:'Ведучий Єгор із Сум'},halloween:{place:'Lilit',with:'Lilit'},stress:{with:'БФ «Янголи Спасіння»'},mural:{place:'Зупинка в Миколаївці',with:'ГО «Будуємо Україну Разом», NED'},meeting:{place:'Миколаївська селищна рада',with:'Селищний голова Сергій Пасько'},books:{with:'«Базар добра», притулок «Домівка»'},dignity:{},holodomor:{place:'Пам\'ятний знак',with:'Відділ культури, туризму, молоді та спорту'},cinema:{place:'Укриття селищної ради',with:'Сумське товариство захисту тварин'}};
+const GAL={"run":["run_1","run_2","run_3"],"stretch":["stretch_1","stretch_2","stretch_3"],"cleanup":["cleanup_1","cleanup_2"],"stretch2":["stretch2_1","stretch2_2"],"school":["school_1","school_2","school_3","school_4"],"session":["session_1","session_2","session_3","session_4"],"halloween":["halloween_1","halloween_2","halloween_3"],"mafia":["mafia_1","mafia_2","mafia_3"],"stress":["stress_1","stress_2","stress_3","stress_4","stress_5"],"mural":["mural_1","mural_2","mural_3","mural_4","mural_5","mural_6","mural_7","mural_8"],"meeting":["meeting_1","meeting_2","meeting_3","meeting_4"],"holodomor":["holodomor_1","holodomor_2","holodomor_3"],"cinema":["cinema_1","cinema_2","cinema_3"]};
+// підписи до фото: [підпис, код рілса в Instagram]
+const CAP={"run_1":["Учасники забігу з державним прапором біля святкової арки","Dci8TkQM0Vl"],"run_2":["Юні учасники розгортають великий прапор України перед стартом","Dci8TkQM0Vl"],"run_3":["Хвилина мовчання перед стартом забігу","Dci8TkQM0Vl"],"stretch_1":["Вправи на тлі заходу сонця","Dd3bwm6MORI"],"stretch_2":["Учасниці стретчингу після тренування","Dd3bwm6MORI"],"stretch_3":["Вправа на рівновагу під керівництвом тренерки","Dd3bwm6MORI"],"cleanup_1":["Прибирання території від сміття","DdgzkauMkOq"],"cleanup_2":["Місцевий пес «наглядав» за прибиранням","DdgzkauMkOq"],"stretch2_1":["Вправи на розтяжку","DeGuHsQsexw"],"stretch2_2":["Спільне фото учасниць після заняття","DeGuHsQsexw"],"school_1":["Учні під час зустрічі","DegYjTFsSXQ"],"school_2":["Презентація про діяльність молодіжних рад","DegYjTFsSXQ"],"school_3":["Розповідь про заходи Молодіжної ради","DegYjTFsSXQ"],"school_4":["Зустріч з учнями","DegYjTFsSXQ"],"session_1":["Президія засідання","DfHISHTsN5g"],"session_2":["Спільне фото нового складу Молодіжної ради","DfHISHTsN5g"],"session_3":["Члени ради під час засідання","DfHISHTsN5g"],"session_4":["Голосування на установчому засіданні","DfHISHTsN5g"],"halloween_1":["Командні костюми черепашок","DfMvzErM6bz"],"halloween_2":["Учасниці вечірки в образах із гримом","DfMvzErM6bz"],"halloween_3":["Нанесення гриму перед вечіркою","DfMvzErM6bz"],"mafia_1":["Спільне фото учасників гри","DfPVfdvs7a3"],"mafia_2":["Ведучий пояснює правила гри","DfPVfdvs7a3"],"mafia_3":["Ведучий класичної мафії","DfPVfdvs7a3"],"stress_1":["Арттерапія: малюємо свої емоції","DfSX0DUM0nr"],"stress_2":["Теоретична частина з тренером","DfSX0DUM0nr"],"stress_3":["Роботи учасників арттерапії","DfSX0DUM0nr"],"stress_4":["Творчі матеріали на тренінгу","DfSX0DUM0nr"],"stress_5":["Групова робота на тренінгу","DfSX0DUM0nr"],"mural_1":["Команда біля готового муралу","Dfj8wKmML92"],"mural_2":["Готовий мурал «Україна починається з тебе»","Dfj8wKmML92"],"mural_3":["Процес розпису: пшеничне поле","Dfj8wKmML92"],"mural_4":["Підготовка фарби для муралу","Dfj8wKmML92"],"mural_5":["Перші мазки","Dfj8wKmML92"],"mural_6":["Спільна робота над муралом","Dfj8wKmML92"],"mural_7":["Соняшники на муралі","Dfj8wKmML92"],"mural_8":["Разом біля готового муралу","Dfofx67M7oM"],"meeting_1":["Спільне фото із селищним головою","Dfpqc3_NGtG"],"meeting_2":["Під час зустрічі","Dfpqc3_NGtG"],"meeting_3":["Селищний голова відповідає на запитання молоді","Dfpqc3_NGtG"],"meeting_4":["Розмова із селищним головою","Dfpqc3_NGtG"],"holodomor_1":["Молодь із квітами йде до пам'ятного знака","DgSIJ8csWfT"],"holodomor_2":["Покладання квітів до пам'ятного хреста","DgSIJ8csWfT"],"holodomor_3":["Колоски та лампадка пам'яті","DgSIJ8csWfT"],"cinema_1":["Глядачі перед початком показу","Dgo4ewZiA4b"],"cinema_2":["Вступне слово перед переглядом","Dgo4ewZiA4b"],"cinema_3":["Скринька для донатів","Dgo4ewZiA4b"]};
+const META={meeting1:{place:'Миколаївська селищна рада та Zoom',with:'Протокол № 1 — у розділі «Документи»'},run:{place:'Маршрут до Алеї Пам\'яті',with:'Миколаївська селищна рада'},stretch:{place:'Стадіон «Вікторія»',with:'Тренерка Владислава'},stretch2:{place:'Спортзал'},cleanup:{with:'World Cleanup Day, Let\'s Do It Ukraine'},school:{place:'Гімназії й ліцеї громади'},kordony:{},session:{place:'Миколаївська селищна рада'},mafia:{with:'Ведучий Єгор із Сум'},halloween:{place:'Заклад «Ліліт»',with:'Заклад «Ліліт»'},stress:{with:'БФ «Янголи Спасіння»'},mural:{place:'Автобусна зупинка в Миколаївці',with:'ГО «Будуємо Україну Разом», NED'},meeting:{place:'Миколаївська селищна рада',with:'Селищний голова Сергій Пасько'},books:{with:'«Базар добра», притулок «Домівка»'},dignity:{},holodomor:{place:'Пам\'ятний хрест жертвам Голодомору',with:'Відділ культури, туризму, молоді та спорту'},cinema:{place:'Укриття селищної ради',with:'Сумське товариство захисту тварин'}};
 
 /* ---------- ДОПОМІЖНЕ ---------- */
 const $=s=>document.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -842,7 +876,7 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const G=window.gsap&&window.ScrollTrigger&&!reduce;
 const wide=()=>innerWidth>=900;
 const icon=c=>`<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${CAT[c][1]}</svg>`;
-const media=e=>e[1]?`<img src="${P}${e[1]}.jpg" alt="${esc(e[5])}" loading="lazy">`:'';
+const media=e=>e[1]?`<img src="${PS}${e[1]}.jpg" alt="${esc(e[5])}" loading="lazy">`:'';
 const phBox=(e,extra='')=>e[1]?`<div class="ph">${media(e)}${extra}</div>`:`<div class="ph poster" style="background:${CAT[e[4]][0]}">${icon(e[4])}<strong>${esc(e[5])}</strong>${extra}</div>`;
 const sunSVG='<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="7" fill="#131733"/><g stroke="#131733" stroke-width="3" stroke-linecap="round"><path d="M16 2v4M16 26v4M2 16h4M26 16h4M6 6l3 3M23 23l3 3M6 26l3-3M23 9l3-3"/></g></svg>';
 
@@ -891,7 +925,7 @@ function showPerson(i){dKind='p';dIdx=(i+people.length)%people.length;const p=pe
   const rows=[['Навчання та робота',pr.study],['Напрям у раді',pr.focus],['Захоплення',pr.likes]].filter(r=>r[1]).map(r=>`<div class="pf-row"><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('');
   dIn.innerHTML=`<div class="dlg"><div class="media"><img src="${T}${p[0]}.jpg" alt="${esc(p[1])}"></div><div class="body"><span class="tag${p[2]==='Координаторка'?' g':''}" style="align-self:flex-start">${esc(p[2])}</span><h2>${esc(p[1])}</h2>${pr.quote?`<p class="pquote">«${esc(pr.quote)}»</p>`:''}${pr.about?`<p>${esc(pr.about)}</p>`:''}${rows?`<dl class="pf-dl">${rows}</dl>`:''}${pr.did&&pr.did.length?`<div class="pdid"><b>Внесок у роботу ради</b><ul>${pr.did.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>`:''}<details class="prole"${Object.keys(pr).length?'':' open'}><summary>Що робить ${p[2]==='Член ради'?'член ради':p[2].toLowerCase()}</summary><p>${esc(ROLE[p[2]])}</p></details><span class="hand">${dIdx+1} з ${people.length}</span><div class="ctrl"><button data-d="-1" aria-label="Попередній профіль">←</button><button data-d="1" aria-label="Наступний профіль">→</button></div></div></div>`;pop()}
 function showImg(list,i){dKind='i';dList=list;dIdx=(i+list.length)%list.length;
-  dIn.innerHTML=`<div class="lbx"><img src="${P}${list[dIdx]}.jpg" alt="Фото ${dIdx+1} з ${list.length}"><div class="lbx-bar"><span class="hand">${dIdx+1} / ${list.length}</span>${list.length>1?'<span class="ctrl"><button data-d="-1" aria-label="Попереднє фото">←</button><button data-d="1" aria-label="Наступне фото">→</button></span>':''}</div></div>`;pop()}
+  dIn.innerHTML=`<div class="lbx"><img src="${P}${list[dIdx]}.jpg" alt="Фото ${dIdx+1} з ${list.length}"><div class="lbx-bar"><span class="hand">${dIdx+1} / ${list.length}</span>${CAP[list[dIdx]]?`<span class="lbx-cap">${esc(CAP[list[dIdx]][0])}<a href="https://www.instagram.com/molod.mykolaivka/reel/${CAP[list[dIdx]][1]}/" target="_blank" rel="noopener">Дивитися рілс в Instagram</a></span>`:''}${list.length>1?'<span class="ctrl"><button data-d="-1" aria-label="Попереднє фото">←</button><button data-d="1" aria-label="Наступне фото">→</button></span>':''}</div></div>`;pop()}
 function pop(){dlg.classList.toggle('img',dKind==='i');if(!dlg.open)dlg.showModal();if(G)gsap.fromTo(dIn,{opacity:0,y:24},{opacity:1,y:0,duration:.45,ease:'power3.out'})}
 function step(d){if(dKind==='p')showPerson(dIdx+d);else showImg(dList,dIdx+d)}
 dIn.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)step(+b.dataset.d)});
@@ -903,18 +937,19 @@ document.addEventListener('click',e=>{const p=e.target.closest('[data-p]'),g=e.t
   else if(g){const id=g.closest('[data-ev-page]').dataset.evPage;showImg(GAL[id],+g.dataset.g)}});
 
 /* ---------- СТОРІНКА ПОДІЇ ---------- */
+const dY=t=>t.replace(/^([^,]+)/,'$1 2026');
 function renderEvent(id){
   const i=events.findIndex(e=>e[0]===id),e=events[i],c=CAT[e[4]][0],m=META[id]||{},g=GAL[id]||[];
   const prev=events[(i-1+events.length)%events.length],next=events[(i+1)%events.length];
   const shot=e[1]?`<div class="shot"><img src="${P}${e[1]}.jpg" alt="${esc(e[5])}">${e[8]?`<span class="hand">${esc(e[8])}</span>`:''}</div>`:`<div class="shot poster ph" style="background:color-mix(in srgb,${c} 75%,#fff)">${icon(e[4])}<strong>${esc(e[5])}</strong></div>`;
   $('#evPage').innerHTML=`<div data-ev-page="${id}">
-  <section class="eh" style="--c:${c}">${e[1]?`<div class="bg" style="background-image:url('${P}${e[1]}.jpg')"></div>`:''}
-    <div><a class="back" href="#podii">← Усі події</a><div class="meta"><span class="cat">${esc(e[4])}</span><span>${esc(e[2])} 2026</span></div><h1 class="split">${esc(e[5])}</h1><p class="lede">${esc(e[6])}</p></div>${shot}</section>
+  <section class="eh" style="--c:${c}">${e[1]?`<div class="bg" style="background-image:url('${PS}${e[1]}.jpg')"></div>`:''}
+    <div><a class="back" href="#podii">← Усі події</a><div class="meta"><span class="cat">${esc(e[4])}</span><span>${esc(dY(e[2]))}</span></div><h1 class="split">${esc(e[5])}</h1><p class="lede">${esc(e[6])}</p></div>${shot}</section>
   <section class="band"><div class="wrap">
     <div class="ebody"><p class="txt rv">${esc(e[7])}</p>
-      <dl class="facts-box rv"><div><dt>Коли</dt><dd>${esc(e[2])} 2026</dd></div><div><dt>Напрям</dt><dd>${esc(e[4])}</dd></div>${m.place?`<div><dt>Де</dt><dd>${esc(m.place)}</dd></div>`:''}${m.with?`<div><dt>Разом із</dt><dd>${esc(m.with)}</dd></div>`:''}<div><dt>Більше</dt><dd><a href="https://www.instagram.com/molod.mykolaivka" target="_blank" rel="noopener">@molod.mykolaivka</a></dd></div></dl></div>
+      <dl class="facts-box rv"><div><dt>Коли</dt><dd>${esc(dY(e[2]))}</dd></div><div><dt>Напрям</dt><dd>${esc(e[4])}</dd></div>${m.place?`<div><dt>Де</dt><dd>${esc(m.place)}</dd></div>`:''}${m.with?`<div><dt>Разом із</dt><dd>${esc(m.with)}</dd></div>`:''}<div><dt>Більше</dt><dd><a href="https://www.instagram.com/molod.mykolaivka" target="_blank" rel="noopener">@molod.mykolaivka</a></dd></div></dl></div>
     <div class="gal-h"><h2 class="rv">Галерея</h2>${g.length?`<span class="hand rv" style="font-size:28px;color:var(--vio)">${g.length} фото — натисніть, щоб збільшити</span>`:''}</div>
-    ${g.length?`<div class="gal">${g.map((f,k)=>`<button data-g="${k}" data-cur="Збільшити" aria-label="Відкрити фото ${k+1}"><img src="${P}${f}.jpg" alt="${esc(e[5])}, фото ${k+1}" loading="lazy"></button>`).join('')}</div>`:`<p class="gal-empty rv">Фото з цієї події незабаром з'являться тут. А поки — дивіться наш Instagram.</p>`}
+    ${g.length?`<div class="gal">${g.map((f,k)=>`<button data-g="${k}" data-cur="Збільшити" aria-label="Відкрити фото: ${esc((CAP[f]||[])[0]||k+1)}"><img src="${PS}${f}.jpg" alt="${esc((CAP[f]||[])[0]||e[5])}" loading="lazy"></button>`).join('')}</div><p class="gal-src">Кадри з публікацій <a href="https://www.instagram.com/molod.mykolaivka" target="_blank" rel="noopener">@molod.mykolaivka</a> та співавторів</p>`:`<p class="gal-empty rv">Фото з цієї події незабаром з'являться тут. А поки — дивіться наш Instagram.</p>`}
   </div></section>
   <nav class="enav" aria-label="Інші події"><a href="#e-${prev[0]}" style="background:${CAT[prev[4]][0]}" data-cur="Назад"><small>← Попередня подія</small><b>${esc(prev[5])}</b></a><a class="nx" href="#e-${next[0]}" style="background:${CAT[next[4]][0]}" data-cur="Далі"><small>Наступна подія →</small><b>${esc(next[5])}</b></a></nav>
   </div>`;
@@ -929,6 +964,33 @@ orbit.addEventListener('pointerenter',()=>hoverOrbit=true);orbit.addEventListene
 function place(){const R=orbit.clientWidth*.44;faces.forEach((el,i)=>{const a=ang+i/faces.length*Math.PI*2;el.style.transform=`translate(${Math.cos(a)*R}px,${Math.sin(a)*R}px)`})}
 function loop(){if(!hoverOrbit&&!$('#v-home').hidden){ang+=.0012;place()}requestAnimationFrame(loop)}
 place();if(!reduce)requestAnimationFrame(loop);new ResizeObserver(place).observe(orbit);
+/* сонце: по черзі показує факти, а при наведенні на обличчя — хто це */
+const plur=(n,f)=>{const a=n%10,b=n%100;return f[a===1&&b!==11?0:a>=2&&a<=4&&(b<12||b>14)?1:2]};
+const SUN=[
+ [String(people.length),plur(people.length,['молода людина','молоді людини','молодих людей'])+' — одна команда'],
+ [String(events.length),plur(events.length,['подія','події','подій'])+' з серпня 2026'],
+ ['2','роки каденції: 2026–2028'],
+ ['1','голос у кожного, і кожен важить однаково']];
+const say=$('#say'),sunDots=$('#sunDots');sunDots.innerHTML=SUN.map(()=>'<i></i>').join('');
+let sunI=0,sunT=null,sunHold=false;
+function sunShow(html,dot){const old=say.firstElementChild,nw=document.createElement('div');nw.innerHTML=html;say.appendChild(nw);
+  $$('i',sunDots).forEach((d,k)=>d.classList.toggle('on',k===dot));
+  if(!G){old&&old.remove();return}
+  gsap.killTweensOf(say.children);
+  if(old)gsap.to(old,{yPercent:-60,opacity:0,filter:'blur(6px)',duration:.45,ease:'power2.in',onComplete:()=>old.remove()});
+  const ch=nw.querySelectorAll('b i');
+  gsap.from(ch.length?ch:nw.querySelector('b'),{yPercent:110,opacity:0,rotate:8,duration:.8,stagger:.05,ease:'back.out(1.8)',delay:.25});
+  gsap.from(nw.querySelectorAll('span,.pic'),{y:14,opacity:0,duration:.6,ease:'power3.out',delay:.4})}
+const digits=t=>[...t].map(c=>`<i>${c}</i>`).join('');
+function sunFact(){const [n,t]=SUN[sunI];sunShow(`<b>${digits(n)}</b><span>${esc(t)}</span>`,sunI)}
+function sunNext(){if(sunHold||$('#v-home').hidden)return;sunI=(sunI+1)%SUN.length;sunFact()}
+function sunStart(){clearInterval(sunT);sunT=setInterval(sunNext,3800)}
+$$('i',sunDots)[0].classList.add('on');sunStart();
+function sunPerson(i){const p=people[i];sunHold=true;faces.forEach((f,k)=>f.classList.toggle('lit',k===i));
+  sunShow(`<span class="pic"><img src="${T}${p[0]}.jpg" alt=""></span><b class="nm">${esc(p[1].split(' ')[0])}</b><span>${esc(p[2]||'Член ради')}</span>`,-1)}
+function sunRelease(){if(!sunHold)return;sunHold=false;faces.forEach(f=>f.classList.remove('lit'));sunFact();sunStart()}
+faces.forEach((f,i)=>{f.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')sunPerson(i)});f.addEventListener('focus',()=>sunPerson(i));f.addEventListener('blur',sunRelease)});
+orbit.addEventListener('pointerleave',sunRelease);
 
 /* ---------- ШАПКА, МЕНЮ ---------- */
 const top=$('#top'),nav=$('#nav'),bur=$('#burger');
@@ -958,7 +1020,7 @@ const inits={
     .from('.face',{scale:0,opacity:0,duration:.7,stagger:.035,ease:'back.out(2)'},'-=1.1')
     .from('#home-hero .note',{opacity:0,rotate:-12,duration:.8},'-=.4');
   firstHome=false;
-  gsap.to('.disc',{yPercent:30,scale:.85,ease:'none',scrollTrigger:{trigger:'#home-hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('#core',{yPercent:30,scale:.85,ease:'none',scrollTrigger:{trigger:'#home-hero',start:'top top',end:'bottom top',scrub:true}});
   $$('[data-count]',v).forEach(el=>{const o={v:0};gsap.to(o,{v:+el.dataset.count,duration:1.6,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 85%'},onUpdate:()=>el.textContent=Math.round(o.v)})});
   if(wide()){const dist=()=>track.scrollWidth-innerWidth;
     gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:acts,start:'top top',end:()=>'+='+dist(),pin:true,scrub:.8,invalidateOnRefresh:true,onUpdate:s=>bar.style.width=(s.progress*100)+'%'}});
@@ -1016,7 +1078,7 @@ function resolve(h){const id=decodeURIComponent((h||'').replace('#',''))||'home'
 function show(name,target,param){
   if(name==='event')renderEvent(param);
   $$('.view').forEach(v=>v.hidden=v.dataset.view!==name);curKey=name+param;
-  $$('.nav a[data-v]').forEach(a=>(a.dataset.v===name||(name==='event'&&a.dataset.v==='podii'))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $$('.nav a[data-v],.tabs a[data-v]').forEach(a=>(a.dataset.v===name||(name==='event'&&a.dataset.v==='podii'))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   document.title=(name==='home'?'':(name==='event'?evById[param][5]:TITLES[name])+' — ')+'Молодіжна рада Миколаївки';
   window.scrollTo({top:0,behavior:'instant'});
   initView(name);
@@ -1067,7 +1129,7 @@ const PLANBYDAY={};PLAN.forEach(p=>(PLANBYDAY[p[1]]=PLANBYDAY[p[1]]||[]).push(p)
 {const up=PLAN.filter(p=>dleft(p[1])>=0).slice(0,3);$('#calNext2').innerHTML=up.map(p=>`<a href="#plan"><i style="background:${CAT[p[2]][0]}"></i>${esc(p[3])}<span>${whenTxt(dleft(p[1])).toLowerCase()}</span></a>`).join('')}
 
 /* ---------- КАЛЕНДАР ---------- */
-const DATED={'2026-09-12':['stretch'],'2026-10-27':['kordony'],'2026-10-29':['session'],'2026-10-31':['mafia','halloween'],'2026-11-03':['stress'],'2026-11-13':['meeting1'],'2026-11-21':['dignity'],'2026-11-28':['holodomor'],'2026-12-05':['cinema']};
+const DATED={'2026-08-27':['run'],'2026-09-12':['stretch'],'2026-09-16':['cleanup'],'2026-10-27':['kordony'],'2026-10-29':['session'],'2026-10-31':['halloween'],'2026-11-03':['stress'],'2026-11-12':['meeting'],'2026-11-13':['meeting1'],'2026-11-21':['dignity'],'2026-11-28':['holodomor'],'2026-12-05':['cinema']};
 const MON=['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'];
 const MONG=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
 const MON_EV={7:'Серпень',8:'Вересень',9:'Жовтень',10:'Листопад',11:'Грудень'};
@@ -1138,5 +1200,48 @@ Promise.race([Promise.all(waits),timeout]).then(()=>{pc.textContent='100';
 addEventListener('load',()=>G&&ScrollTrigger.refresh());
 }
 </script>
+<style>
+/* ============ ТЕЛЕФОНИ ============ */
+html{-webkit-tap-highlight-color:transparent}
+.tabs{display:none}
+@media(hover:none){.lp:hover,.row-ev:hover{transform:none}.lp:hover .pic img{transform:scale(1.12)}}
+@media(max-width:760px){
+ .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:55;padding:6px;border-radius:24px;background:color-mix(in srgb,var(--cob2) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 14px 34px #0b103055,inset 0 0 0 1px #ffffff1f}
+ .tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px 5px;border-radius:18px;color:#ffffffc4;text-decoration:none;font:600 10.5px/1.1 "Onest"}
+ .tabs svg{width:26px;height:26px;padding:2px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;border-radius:10px;transition:background .25s}
+ .tabs a[aria-current=page]{color:#fff}.tabs a[aria-current=page] svg{background:var(--sun);color:var(--deep);width:40px}
+ .tabs a:active svg{transform:scale(.9)}
+ .burger{display:none!important}
+ .totop{right:14px;bottom:calc(92px + env(safe-area-inset-bottom));width:48px;height:48px}
+ .foot{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+ .top{padding:10px 16px}.top.solid{padding-block:8px}.brand img{width:40px;height:40px}.brand b{font-size:14px}.brand small{font-size:11px}
+
+ .hero{min-height:auto;gap:30px;padding:92px 18px 70px}
+ .hero h1{font-size:clamp(34px,9.6vw,52px)}
+ .hero p{margin:18px 0 24px;font-size:16.5px}
+ .cta .btn{flex:1 1 auto;justify-content:center}
+ .orbit{width:min(420px,94vw)}
+
+ .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(5vw,18px));padding:0 max(5vw,18px) 44px;scroll-snap-type:x proximity;scrollbar-width:none}
+ .chips::-webkit-scrollbar{display:none}.chip{flex:none;scroll-snap-align:start}
+ .cal-list a span{white-space:nowrap;max-width:none}
+
+ .gal-h{flex-direction:column;align-items:flex-start;gap:4px}.gal-h .hand{font-size:22px!important}
+ .gal{columns:2;column-gap:10px}.gal button{margin-bottom:10px;border-radius:16px}
+}
+@media(max-width:600px){
+ .lead{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,18px));padding:4px max(5vw,18px) 18px;scrollbar-width:none}
+ .lead::-webkit-scrollbar{display:none}
+ .lp{flex:0 0 64%;scroll-snap-align:start;border-radius:24px}
+ .lp .t{padding:12px 14px 16px}.lp b{font-size:15px}
+ .plan-list{gap:12px}
+ .pl{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:14px;row-gap:6px;min-height:0;padding:16px 18px;border-radius:22px;align-items:start}
+ .pl>*{grid-column:2}
+ .pl .pd{grid-column:1;grid-row:1/span 5;flex-direction:column;align-items:center;gap:2px;padding:10px 0;border-radius:16px;background:color-mix(in srgb,var(--sun) 28%,transparent)}
+ .pl .pd b{font-size:32px}.pl .pd span{font-size:12px}
+ .pl h3{font-size:16px}.pl p{font-size:13.5px}
+ .pl .when{margin-top:4px}
+}
+</style>
 </body>
 </html>
