@@ -1,0 +1,113 @@
+/* Сезонне зимове оформлення. Усі правила ізольовані префіксом winter-. */
+.winter-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: block;
+}
+
+.winter-garland {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 49;
+  height: 14px;
+  pointer-events: none;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  padding: 0 3vw;
+  background: linear-gradient(90deg, transparent, #ffffff24 18%, transparent 36%, #ffffff24 55%, transparent 76%, #ffffff24);
+  opacity: .92;
+}
+
+.winter-garland i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow: 0 0 7px 2px color-mix(in srgb, var(--sun) 70%, transparent);
+  animation: winter-twinkle 2.4s ease-in-out infinite alternate;
+}
+
+.winter-garland i:nth-child(3n) { background: #fff; box-shadow: 0 0 8px 2px #fff9; animation-delay: -.8s; }
+.winter-garland i:nth-child(3n + 1) { background: #ff6f91; box-shadow: 0 0 7px 2px #ff6f9188; animation-delay: -.35s; }
+.winter-garland i:nth-child(4n) { background: #8bd7ff; box-shadow: 0 0 7px 2px #8bd7ff99; animation-delay: -1.5s; }
+
+@keyframes winter-twinkle { from { opacity: .42; transform: scale(.75); } to { opacity: 1; transform: scale(1.2); } }
+
+.winter-toggle {
+  position: fixed;
+  right: 18px;
+  top: 78px;
+  z-index: 61;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #ffffff66;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--cob2) 90%, transparent);
+  color: #fff;
+  box-shadow: 0 8px 24px #0b103055, inset 0 0 0 1px #ffffff1c;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  transition: transform .2s, background .2s;
+}
+.winter-toggle:hover { transform: translateY(-2px); background: var(--cob); }
+.winter-toggle:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+
+body.winter-enabled .orbit { filter: drop-shadow(0 0 26px #ffc92866); }
+body.winter-enabled .orbit::before {
+  content: "";
+  position: absolute;
+  inset: 15%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff4a044 0 28%, transparent 68%);
+  pointer-events: none;
+}
+body.winter-enabled .btn,
+body.winter-enabled .doc,
+body.winter-enabled .lp,
+body.winter-enabled .pl,
+body.winter-enabled .camp,
+body.winter-enabled .row-ev {
+  position: relative;
+}
+body.winter-enabled .btn.sun::before,
+body.winter-enabled .doc::before,
+body.winter-enabled .lp::before,
+body.winter-enabled .pl::before,
+body.winter-enabled .camp::before,
+body.winter-enabled .row-ev::before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: -3px;
+  height: 7px;
+  border-radius: 50% 50% 40% 40%;
+  background: linear-gradient(90deg, #fff, #e9f5ff 55%, #fff);
+  box-shadow: 0 2px 5px #122c8f22;
+  pointer-events: none;
+  opacity: .9;
+}
+body.winter-enabled .doc::before,
+body.winter-enabled .lp::before,
+body.winter-enabled .pl::before,
+body.winter-enabled .camp::before,
+body.winter-enabled .row-ev::before { left: 7%; right: 7%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .winter-garland i { animation: none; }
+  .winter-canvas { display: none; }
+}
+@media (max-width: 760px) {
+  .winter-toggle { right: 14px; top: 64px; width: 36px; height: 36px; font-size: 16px; }
+  .winter-garland { height: 11px; padding-inline: 8vw; }
+  .winter-garland i { width: 5px; height: 5px; margin-top: 3px; }
+}
